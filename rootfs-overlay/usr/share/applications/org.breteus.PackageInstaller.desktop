@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=App Installer
+Comment=Install or run downloaded software
+Exec=breteus-pkg-installer %f
+Icon=org.breteus.PackageInstaller
+Categories=System;PackageManager;
+StartupNotify=true
+StartupWMClass=org.breteus.PackageInstaller
+NoDisplay=true
+MimeType=application/vnd.debian.binary-package;application/x-deb;application/vnd.appimage;application/x-iso9660-appimage;application/vnd.flatpak.ref;application/vnd.flatpak;application/x-executable;application/x-pie-executable;application/x-sharedlib;application/x-shellscript;application/vnd.microsoft.portable-executable;application/x-ms-dos-executable;application/x-msdownload;application/x-msi;

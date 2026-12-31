@@ -1,0 +1,8 @@
+[Unit]
+Description=Open the installer when "Install Breteus to Disk" was chosen at start-up
+ConditionKernelCommandLine=breteus.install
+PartOf=graphical-session.target
+After=breteus-shell.service breteus-polkit.service
+
+[Service]
+ExecStart=/usr/bin/breteus-installer

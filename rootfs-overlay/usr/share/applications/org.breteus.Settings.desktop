@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Comment=Configure Breteus
+Exec=breteus-settings
+Icon=org.breteus.Settings
+Categories=System;Settings;
+StartupNotify=true
+StartupWMClass=org.breteus.Settings
+Keywords=preferences;wifi;display;sound;wallpaper;

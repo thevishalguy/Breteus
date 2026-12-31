@@ -1,0 +1,6 @@
+target/
+__pycache__/
+build/.tmp/
+# Build results: too large for GitHub. The report stays.
+dist/*
+!dist/BUILD_REPORT.md

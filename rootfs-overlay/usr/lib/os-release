@@ -1,0 +1,11 @@
+NAME="Breteus"
+PRETTY_NAME="Breteus 1.0"
+VERSION="1.0 (based on Ubuntu 26.04 LTS)"
+VERSION_ID="26.04"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+VARIANT="Breteus"
+VARIANT_ID=breteus
+UBUNTU_CODENAME=resolute
+LOGO=breteus

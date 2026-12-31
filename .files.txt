@@ -1,0 +1,279 @@
+
+
+
+Executables, Scripts & Installers
+
+• .exe — Standard Windows executable program
+• .msi — Windows Installer package
+• .msp — Windows Installer patch
+• .msu — Microsoft Update standalone package
+• .com — Legacy DOS/Windows command executable
+• .bat — Command Prompt batch script
+• .cmd — Windows command script
+• .ps1 — PowerShell script
+• .psm1 / .psd1 — PowerShell module and module manifest
+• .vbs / .vbe — VBScript and encoded VBScript
+• .js / .jse — JScript (run natively via Windows Script Host)
+• .wsf / .wsh — Windows Script File and Script Host settings
+• .scr — Windows Screensaver (executable format)
+• .cpl — Control Panel item (e.g., appwiz.cpl)
+• .msc — Microsoft Management Console snap-in (e.g., services.msc)
+• .hta — HTML Application (run natively by mshta.exe)
+• .jar — Java Archive (if Java runtime is registered, otherwise treated as zip)
+• .appx / .msix — Universal Windows Platform / modern app packages
+• .appxbundle / .msixbundle — Multi-architecture modern app bundles
+
+System, Drivers, Boot & Virtualization
+
+• .sys — Windows system file / kernel-mode driver
+• .dll — Dynamic Link Library
+• .drv — Legacy device driver
+• .ocx — ActiveX control library
+• .inf — Setup Information file for driver installation
+• .cat — Security Catalog file (digitally signs drivers/updates)
+• .mui — Multilingual User Interface language resource file
+• .nls — National Language Support file
+• .efi — UEFI boot loader executable
+• .wim / .esd — Windows Imaging Format / Electronic Software Download image
+• .vhd / .vhdx — Virtual Hard Disk image (natively mountable)
+• .iso / .img — Optical disc and raw disk images (natively mountable)
+
+Configuration, Registry, Shortcuts & Logs
+
+• .ini — Initialization configuration file (e.g., desktop.ini)
+• .reg — Windows Registry script
+• .dat — Registry hive data (e.g., NTUSER.DAT) or generic system data
+• .lnk — File/folder shortcut
+• .url — Internet shortcut
+• .pif — Program Information File (legacy DOS shortcut)
+• .scf — Windows Explorer Command file
+• .theme / .themepack — Windows desktop themes
+• .dmp — Crash memory dump file
+• .evtx / .evt — Windows Event Viewer log file
+• .etl — Event Trace Log file
+• .log — Plain text system/setup log
+• .tmp — Temporary system/application file
+• .cab — Windows Cabinet archive
+• .zip — Compressed archive (plus .rar, .7z, .tar, .gz in Windows 11)
+• .cer / .crt / .pfx / .p7b — Security certificates
+• .rdp — Remote Desktop Connection configuration
+
+Built-in Media, Fonts & Documents
+
+• .txt / .rtf / .xml / .json — Text and structured data (Notepad/Edge)
+• .pdf / .html / .htm / .mht / .svg — Documents and web files (Microsoft Edge)
+• .ttf / .otf / .ttc / .fon — System font files
+• .ico / .cur / .ani — Icons, static cursors, and animated cursors
+• .bmp / .jpg / .jpeg / .png / .gif / .tif / .tiff / .webp — Images (Photos/Paint)
+• .wav / .mp3 / .wma / .mid / .midi — Audio (Media Player)
+• .mp4 / .avi / .wmv / .mkv / .mov — Video (Media Player)
+
+Native Windows Dotfiles
+
+• None natively read by the Windows OS kernel/shell. (Only created/read by WSL or third-party developer apps).
+
+
+
+
+Native Dotfiles (Hidden in ls unless -a is used)
+
+• .profile — Universal POSIX login shell initialization script
+• .shrc — Interactive Bourne/POSIX shell startup script
+• .cshrc / .login / .logout — C-Shell (csh) startup and exit scripts
+• .kshrc — KornShell (ksh) startup script
+• .exrc — Configuration for ex and vi text editors
+• .mailrc — Configuration for the classic Unix mail utility
+• .forward — Email forwarding address file for local mail agents (Sendmail/Postfix)
+• .netrc — Auto-login credentials for ftp and curl
+• .rhosts — Remote host trust list for legacy rlogin / rsh
+• .hushlogin — Empty file that suppresses the "Message of the Day" (MOTD) on login
+• .ssh/ — Directory for OpenSSH (authorized_keys, known_hosts, config, id_*)
+• .gnupg/ — Directory for GPG encryption keys and trust databases
+
+Core Extensions (Conventions used by Unix tools)
+
+• (No extension) — Standard compiled binaries and executable scripts
+• .sh — POSIX / Bourne shell script
+• .csh / .ksh — C-shell / KornShell scripts
+• .awk / .sed — Pattern-scanning and stream-editor scripts
+• .so — Shared Object dynamic library (and .so.1, .so.2, etc.)
+• .a — Static archive library (ar)
+• .o — Compiled object code file
+• .c / .h — C source and header files (system compiler cc)
+• .conf / .cfg — System configuration files
+• .pid — Process ID tracking file (in /var/run/)
+• .lock / .lck — Resource lock file
+• .sock — Unix domain socket file
+• .tar — Tape Archive bundle
+• .gz / .Z / .bz2 / .xz — Gzip, Compress, Bzip2, and XZ compressed files
+• .1 through .8 — man (manual) page files (e.g., ls.1, passwd.5)
+• .patch / .diff — Source code diff/patch files
+
+
+
+Native Dotfiles
+
+• .zshrc / .zprofile / .zshenv / .zlogin / .zlogout — Zsh (default shell) startup/exit files
+• .bash_profile / .bashrc / .bash_logout — Bash shell configuration
+• .DS_Store — Finder folder metadata (icon layout, view mode, window size)
+• .AppleDouble — Legacy resource fork metadata on non-Apple filesystems
+• ._* (AppleDouble resource files) — Hidden metadata files created on FAT32/exFAT drives
+• .Trash / .Trashes — User and external volume Trash directories
+• .localized — Triggers localized folder names in Finder
+• .Spotlight-V100 — Spotlight search index directory on volumes
+• .fseventsd — File System Events daemon log directory
+• .DocumentRevisions-V100 — macOS Auto-Save and Versions database
+• .TemporaryItems — System temporary storage on volumes
+• .vol — Virtual directory for accessing files by volume ID
+• .CFUserTextEncoding — CoreFoundation user text encoding/language setting
+• .forward / .ssh/ / .netrc / .profile — Inherited Unix dotfiles
+
+Apps, Installers, Disks & Automation
+
+• .app — macOS Application bundle
+• .dmg — Apple Disk Image
+• .sparseimage / .sparsebundle — Expandable disk images (used by Time Machine)
+• .pkg / .mpkg — macOS Installer package and metapackage
+• .command — Double-clickable Terminal shell script
+• .tool — Executable shell script opened in Terminal
+• .sh / .zsh — Shell scripts
+• .scpt / .scptd / .applescript — Compiled script, script bundle, and AppleScript text
+• .workflow — Automator workflow bundle
+• .action — Automator action bundle
+• .shortcut — Apple Shortcuts export file
+
+System, Drivers, Configuration & Security
+
+• .plist — Property List (XML or binary system/app config)
+• .dylib — Dynamic shared library
+• .tbd — Text-Based Dylib stub (used by Xcode/system linker)
+• .kext — Kernel Extension (legacy driver)
+• .dext — DriverKit Extension (modern user-space driver)
+• .framework — Shared code/resource framework bundle
+• .bundle / .plugin — Loadable code bundles and plugins
+• .xpc — XPC inter-process communication service bundle
+• .prefPane — System Settings / Preferences pane
+• .qlgenerator — Quick Look preview plugin
+• .mdimporter — Spotlight metadata importer plugin
+• .saver — macOS Screen Saver bundle
+• .mobileconfig — Apple Configuration Profile (MDM, Wi-Fi, VPN)
+• .provisionprofile — Apple Developer provisioning profile
+• .keychain / .keychain-db — macOS Keychain password database
+• .bom — Bill of Materials (tracks installed package files)
+• .receipt — Package installation receipt
+• .crash / .ips / .panic — Crash logs, diagnostic reports, and kernel panic logs
+• .asl / .tracev3 — Apple System Log and Unified Logging files
+
+Native Media, Graphics & Documents (Preview, QuickTime, TextEdit)
+
+• .heic / .heif — High Efficiency Image Container
+• .icns — Apple Icon Image format
+• .tiff / .tif / .jpg / .png / .gif / .bmp / .psd / .raw / .dng / .svg — Images
+• .mov / .mp4 / .m4v / .qt — QuickTime video formats
+• .m4a / .m4p / .m4r / .aac / .mp3 / .aiff / .aif / .caf / .wav — Audio & ringtone formats
+• .pdf / .ps / .eps — Portable Document Format & PostScript (Preview)
+• .txt / .rtf / .rtfd / .html / .webarchive — TextEdit & Safari archives
+• .zip / .tar / .gz / .bz2 / .xz / .cpgz / .xar — Archives (Archive Utility)
+• .ttf / .otf / .ttc / .dfont — Mac fonts (Font Book)
+• .ics / .vcf — Calendar events and vCard contacts
+• .usdz / .dae / .obj — 3D models (natively previewed in Quick Look / Preview)
+
+
+
+
+Native Dotfiles (User Home Directory)
+
+• .bashrc / .bash_profile / .bash_login / .bash_logout / .bash_history — GNU Bash shell files
+• .zshrc / .zprofile / .zsh_history — Zsh shell files
+• .profile — Login shell environment configuration
+• .inputrc — GNU Readline keybinding config (controls terminal shortcuts)
+• .vimrc / .nanorc — Default terminal text editor configs
+• .xinitrc / .xsession / .Xresources / .Xauthority — X11 graphical server startup and auth files
+• .dmrc — Display Manager session/language preference
+• .pam_environment — Pluggable Authentication Modules user environment variables
+• .selected_editor — Stores default terminal editor choice (nano, vim, etc.)
+• .sudo_as_admin_successful — Flag file created after first sudo command
+• .config/ — XDG Base Directory for user app configurations
+• .local/ — XDG Base Directory for user binaries (~/.local/bin) and app data (~/.local/share)
+• .cache/ — XDG Base Directory for user application caches
+• .pki/ — Public Key Infrastructure user certificates
+• .ssh/ / .gnupg/ / .forward — Inherited Unix dotfiles
+
+Kernel, Boot & Drivers
+
+• vmlinuz / bzImage (no dot) — Compressed Linux kernel binary
+• .ko — Linux Kernel Object (loadable kernel module/driver, plus .ko.zst, .ko.xz, .ko.gz)
+• .mod / .symvers — Kernel module build metadata
+• .dtb / .dtbo — Device Tree Blob / Overlay (hardware layout for ARM/embedded Linux)
+• .efi — UEFI boot binary (GRUB / systemd-boot)
+• .img / .cpio — Initial RAM disk (initrd.img / initramfs)
+
+systemd (Standard Linux Init & Service Manager)
+
+• .service — Background daemon/service unit
+• .socket — Network or IPC socket activation unit
+• .timer — Scheduled task unit (modern cron replacement)
+• .target — Synchronization point / boot state unit (e.g., multi-user.target)
+• .mount / .automount — Filesystem mount point units
+• .device — Kernel device unit
+• .swap — Swap partition/file unit
+• .path — File/directory monitoring trigger unit
+• .slice / .scope — Resource control (cgroup) units
+• .journal — Binary systemd system log (journalctl)
+
+Executables, Universal Packages & Desktop Files
+
+• (No extension) — ELF (Executable and Linkable Format) binaries & shebang scripts
+• .bin / .run — Self-extracting binary installers
+• .sh / .bash — Shell scripts
+• .so — Shared Object libraries
+• .AppImage — Portable, self-contained Linux desktop executable
+• .flatpak / .flatpakref / .flatpakrepo — Sandboxed Flatpak app and repo files
+• .snap — Sandboxed Snap application package
+• .desktop — Freedesktop application launcher shortcut (menu icons)
+• .directory — Freedesktop folder metadata
+• .rules — udev hardware device rules or polkit permission rules
+• .conf / .cfg — Standard system configuration files (e.g., sysctl.conf, fstab)
+• .tar / .tar.gz / .tgz / .tar.bz2 / .tar.xz / .tar.zst — Standard Linux source/binary archives
+
+5. Debian (Distro-Specific Files)
+
+(Includes everything in Unix + Linux above, plus:)
+• .deb — Debian binary software package (dpkg / apt)
+• .udeb — Micro-deb package used strictly by the Debian Installer
+• .ddeb — Debug symbol Debian package
+• .dsc — Debian Source Control metadata file
+• .changes — Debian package upload/build changelog file
+• .buildinfo — Debian reproducible build environment record
+• .list — Legacy single-line APT repository configuration (/etc/apt/sources.list.d/*.list)
+• .sources — Modern DEB822 multi-line APT repository format (/etc/apt/sources.list.d/*.sources)
+• .gpg / .asc — APT repository signing keys (/etc/apt/trusted.gpg.d/)
+• .dpkg-dist / .dpkg-old / .dpkg-new — Configuration backup files created during apt upgrades
+• .preinst / .postinst / .prerm / .postrm — Package maintainer scripts inside .deb archives
+• .triggers / .conffiles / .symbols / .shlibs — Package dependency and trigger metadata
+
+
+
+(Includes everything in Unix + Linux + Debian above, plus:)
+• .snap — Canonical's primary sandboxed package format (built-in by default)
+• .assert — Cryptographic assertion file validating .snap packages
+• .yaml — Used natively by Netplan (/etc/netplan/*.yaml) for network configuration and Cloud-init for server provisioning
+• .crash — Apport crash report files generated in /var/crash/
+• .seed — Preseed automated installation configuration files
+• .curtin — Curtin fast installer configuration files
+
+
+(Includes everything in Unix + Linux above, plus:)
+• .pkg.tar.zst — Standard Zstandard-compressed pacman binary package
+• .pkg.tar.xz / .pkg.tar.gz — Legacy compressed pacman packages
+• .sig — GPG detached signature file verifying .pkg.tar.zst packages
+• PKGBUILD (no dot) — Shell-based recipe script used by makepkg to compile packages
+• .SRCINFO — Machine-readable package metadata generated for the Arch User Repository (AUR)
+• .install — Optional install/upgrade/remove hook script referenced inside a PKGBUILD
+• .pacnew — New default config file created when pacman avoids overwriting your edited config
+• .pacsave — Backup of your modified config file saved when you uninstall a package
+• .pacorig — Backup of an original unrecognized file replaced during a forced pacman overwrite
+• .hook — pacman ALPM transaction hooks (/etc/pacman.d/hooks/*.hook)
+• .preset — mkinitcpio kernel image generation presets (/etc/mkinitcpio.d/*.preset)
+• .db / .files — Synced pacman repository package databases (/var/lib/pacman/sync/)
+

@@ -1,0 +1,13 @@
+[Unit]
+Description=Prepare the Breteus live user
+ConditionPathExists=/run/live/medium
+After=systemd-tmpfiles-setup.service
+Before=greetd.service breteus-daemon.service systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/breteus/live-setup
+
+[Install]
+WantedBy=multi-user.target

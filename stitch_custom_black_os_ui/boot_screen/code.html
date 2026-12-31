@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boot Screen — MonolithOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#050505',
+        'on-primary': '#F5F5F4',
+        'primary-container': '#181715',
+        'on-primary-container': '#F5F5F4',
+        'secondary': '#24211D',
+        'on-secondary': '#E7E2DC',
+        'accent': '#F59E0B',
+        'on-accent': '#050505',
+        'accent-container': '#3B2806',
+        'on-accent-container': '#FCD34D',
+        'tertiary': '#38BDF8',
+        'on-tertiary': '#050505',
+        'surface': '#0B0A09',
+        'surface-container-lowest': '#050505',
+        'surface-container-low': '#12110F',
+        'surface-container': '#181614',
+        'surface-container-high': '#201D1A',
+        'surface-container-highest': '#2A2622',
+        'on-surface': '#F2EFE9',
+        'on-surface-variant': '#A8A095',
+        'outline': '#5C554C',
+        'outline-variant': '#2C2823',
+        'success': '#10B981',
+        'on-success': '#050505',
+        'warning': '#F59E0B',
+        'on-warning': '#050505',
+        'error': '#F87171',
+        'on-error': '#050505',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '2px',
+        'lg': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Work Sans"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '160ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-primary text-on-primary font-body antialiased">
+  <main class="min-h-[1024px] bg-primary flex flex-col items-center justify-center px-page-margin" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <div class="flex flex-col items-center gap-section">
+      <!-- Centered MonolithOS Emblem (macOS-style boot mark) -->
+      <div class="flex flex-col items-center gap-gutter-lg">
+        <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MonolithOS Logo">
+          <rect x="6" y="6" width="60" height="60" stroke="#F5F5F4" stroke-width="3"></rect>
+          <rect x="20" y="18" width="12" height="36" fill="#F5F5F4"></rect>
+          <rect x="40" y="18" width="12" height="22" fill="#F59E0B"></rect>
+          <rect x="40" y="46" width="12" height="8" fill="#F5F5F4"></rect>
+        </svg>
+        <span class="font-mono text-mono-sm text-on-surface-variant tracking-widest" data-design-text-token="mono-sm">MONOLITH OS</span>
+      </div>
+
+      <!-- macOS-style Horizontal Boot Progress Bar -->
+      <div class="flex flex-col items-center gap-gutter-md">
+        <div class="w-64 h-1.5 bg-surface-container-highest border border-outline-variant overflow-hidden" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Boot progress">
+          <div class="h-full bg-on-primary w-2/3"></div>
+        </div>
+        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Unlocking LUKS2 volume · kernel 6.12-dev</span>
+      </div>
+    </div>
+
+  </main>
+
+
+</body></html>

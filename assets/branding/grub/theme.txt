@@ -1,0 +1,21 @@
+desktop-color: "#050505"
+title-text: ""
+terminal-font: "Source Code Pro Regular 16"
+terminal-box: "terminal_*.png"
++ image { left = 50%-36 top = 22% width = 72 height = 72 file = "mark.png" }
++ label { left = 50%-160 top = 22%+92 width = 320 align = "center" text = "BRETEUS" font = "Source Code Pro Regular 16" color = "#a8a29e" }
++ boot_menu {
+  left = 50%-220
+  top = 45%
+  width = 440
+  height = 40%
+  item_font = "Work Sans Regular 18"
+  item_color = "#a8a29e"
+  selected_item_color = "#f5f5f4"
+  item_height = 40
+  item_padding = 14
+  item_spacing = 6
+  selected_item_pixmap_style = "select_*.png"
+  scrollbar = false
+}
++ label { left = 50%-220 top = 92% width = 440 align = "center" text = "Enter: start   E: edit   C: command line" font = "Source Code Pro Regular 16" color = "#78716c" }

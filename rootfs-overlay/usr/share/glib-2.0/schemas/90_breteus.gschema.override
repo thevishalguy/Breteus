@@ -1,0 +1,9 @@
+[org.gnome.desktop.interface]
+color-scheme='prefer-dark'
+gtk-theme='Adwaita-dark'
+font-name='Work Sans 10'
+document-font-name='Work Sans 10'
+monospace-font-name='Source Code Pro 10'
+
+[org.gnome.desktop.wm.preferences]
+button-layout='close,minimize,maximize:'

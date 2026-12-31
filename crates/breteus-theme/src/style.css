@@ -1,0 +1,199 @@
+/* Geometry and roles from DESIGN_EXTRACTION.md. Colours are defined above by gtk_css(). */
+* { border-radius: 2px; box-shadow: none; text-shadow: none; outline-color: @accent; -gtk-icon-shadow: none; }
+window, window.background { background: @low; color: @text; font-family: $UI; font-size: $F14; }
+window.clear { background: transparent; }
+label { font-feature-settings: "tnum"; }
+label:disabled { color: @outline; }
+selection, *:selected > selection { background: @accent; color: @on_accent; }
+
+.display { font-family: "Outfit"; font-weight: 600; font-size: $F64; letter-spacing: -1.5px; color: @on_primary; }
+.headline { font-family: "Outfit"; font-weight: 600; font-size: $F28; letter-spacing: -0.5px; color: @on_primary; }
+.headline-md { font-family: "Outfit"; font-weight: 600; font-size: $F20; letter-spacing: -0.25px; }
+.title { font-weight: 600; font-size: $F16; color: @on_primary; }
+.body-sm { font-size: $F12; }
+.label { font-weight: 600; font-size: $F12; letter-spacing: 0.5px; }
+.mono { font-family: $MONO; font-size: $F12; font-weight: 500; letter-spacing: 0.25px; }
+.mono-md { font-family: $MONO; font-size: $F13; }
+.muted, .dim-label { color: @muted; opacity: 1; }
+.accent-text { color: @accent_ink; }
+.success-text { color: @success; }
+.warning-text { color: @warning; }
+.error-text { color: @error; }
+.info-text { color: @info; }
+
+button, menubutton > button, dropdown > button {
+  background: @container; color: @text; border: 1px solid @line; padding: 4px 12px; min-height: 24px;
+  font-weight: 500; font-size: $F13; letter-spacing: 0.25px; transition: background 80ms ease-out, border-color 80ms ease-out;
+}
+button:hover, menubutton > button:hover, dropdown > button:hover { background: @high; border-color: @outline; }
+button:active, button:checked { background: @high; border-color: @accent; }
+button:focus-visible, entry:focus-within, dropdown > button:focus-visible, switch:focus-visible, row:focus-visible,
+scale:focus-visible, .card:focus-visible { outline: 1px solid @accent; outline-offset: 0; }
+button:disabled { color: @outline; background: @low; }
+button.suggested, button.suggested-action { background: @accent; color: @on_accent; border-color: @accent; }
+button.suggested:hover, button.suggested-action:hover { background: mix(@accent, @on_primary, 0.12); }
+button.destructive, button.destructive-action { color: @error; }
+button.destructive:hover { border-color: @error; }
+button.flat { background: transparent; border-color: transparent; color: @muted; }
+button.flat:hover { background: @container; color: @text; }
+button.flat:checked, button.flat.active { background: @container; border-color: @accent; color: @on_primary; }
+button.icon { padding: 0; min-width: 28px; min-height: 28px; }
+button.link { background: transparent; border-color: transparent; color: @accent_ink; }
+
+entry, spinbutton, textview.input, passwordentry {
+  background: @primary; color: @text; border: 1px solid @line; min-height: 28px; padding: 0 8px;
+  font-family: $MONO; font-size: $F13; caret-color: @accent;
+}
+entry > text > placeholder { color: @muted; }
+entry image { color: @accent_ink; margin-right: 8px; }
+spinbutton > button { border: none; background: transparent; }
+
+switch { background: @highest; border: 1px solid @line; min-width: 42px; min-height: 22px; padding: 0; }
+switch:checked { background: @accent; border-color: @accent; }
+switch > slider { background: @muted; min-width: 16px; min-height: 16px; margin: 3px; border: none; }
+switch:checked > slider { background: @on_accent; }
+switch image { color: transparent; }
+checkbutton > check, checkbutton > radio { background: @primary; border: 1px solid @outline; min-width: 14px; min-height: 14px; }
+checkbutton > check:checked, checkbutton > radio:checked { background: @accent; border-color: @accent; color: @on_accent; }
+
+scale { padding: 6px 0; }
+scale > trough { background: @highest; border: 1px solid @line; min-height: 6px; min-width: 6px; }
+scale > trough > highlight { background: @accent; }
+scale > trough > slider { background: @on_primary; min-width: 10px; min-height: 16px; margin: -6px 0; border: none; }
+progressbar > trough, progressbar > trough > progress { min-height: 6px; }
+progressbar > trough { background: @highest; }
+progressbar > trough > progress { background: @accent; }
+progressbar.info > trough > progress { background: @info; }
+
+.card { background: @container; border: 1px solid @line; padding: 12px; }
+.card.interactive:hover, .card.selected { border-color: @accent; }
+button.card { padding: 12px; font-weight: 400; letter-spacing: 0; }
+.panel { background: @primary; border: 1px solid @line; }
+.auth { padding: 24px; }
+.panel.low { background: @low; }
+.panel.prompt { border-color: @accent; }
+.toolbar { background: @container; border-bottom: 1px solid @line; padding: 5px 12px; min-height: 28px; }
+.toolbar button { background: @primary; }
+.toolbar button:hover { background: @high; }
+.statusbar { background: @primary; border-top: 1px solid @line; padding: 4px 12px; color: @muted; }
+.sidebar { background: @primary; border-right: 1px solid @line; padding: 12px; }
+.sidebar row { padding: 8px 12px; margin-bottom: 4px; border: 1px solid transparent; color: @muted; font-weight: 500; font-size: $F13; }
+.sidebar row:hover { background: @container; color: @text; }
+.sidebar row:selected { background: @container; border-color: @accent; color: @text; }
+.sidebar row:selected image { color: @accent_ink; }
+.avatar { background: @container; border: 1px solid @accent; color: @accent_ink; font-family: $MONO; font-size: $F13; min-width: 40px; min-height: 40px; }
+.avatar.small { min-width: 32px; min-height: 32px; font-size: $F12; }
+.square { background: @accent; min-width: 8px; min-height: 8px; border-radius: 0; }
+button.dot, .toolbar button.dot { border-radius: 9999px; min-width: 10px; min-height: 10px; padding: 0; background: @error; border: none; }
+.keycap { border: 1px solid @line; padding: 2px 8px; }
+separator { background: @line; min-width: 1px; min-height: 1px; }
+
+list, listview, gridview, columnview { background: transparent; color: @text; }
+row, listview > row, gridview > child { border: 1px solid transparent; }
+row:hover, listview > row:hover, gridview > child:hover { background: @container; }
+row:selected, listview > row:selected, columnview row:selected, gridview > child:selected { background: @accent_container; color: @on_primary; }
+columnview > header { background: @container; border-bottom: 1px solid @line; }
+columnview > header > button { background: transparent; border: none; color: @muted; padding: 4px 8px; font-size: $F12; font-weight: 600; }
+columnview cell { padding: 4px 8px; }
+
+notebook > header { background: @primary; border-bottom: 1px solid @line; padding: 4px 8px; }
+notebook > header tab { background: transparent; border: 1px solid transparent; color: @muted; padding: 2px 10px; min-height: 24px; font-family: $MONO; font-size: $F12; }
+notebook > header tab:hover { color: @text; }
+notebook > header tab:checked { background: @low; border-color: @line; color: @text; }
+notebook > stack { background: @primary; }
+textview, textview text { background: @primary; color: @text; caret-color: @accent; }
+textview.code { font-family: $MONO; font-size: $F13; }
+gutter, textview border { background: @primary; color: @muted; }
+
+popover > contents, tooltip { background: @low; color: @text; border: 1px solid @line; padding: 4px; }
+popover > arrow { background: transparent; border: none; }
+popover modelbutton { padding: 6px 12px; min-height: 20px; }
+popover modelbutton:hover { background: @high; }
+scrollbar { background: transparent; border: none; }
+scrollbar slider { background: @outline; min-width: 6px; min-height: 6px; border-radius: 0; }
+scrollbar slider:hover { background: @muted; }
+calendar { background: transparent; border: none; color: @text; }
+calendar > grid > label.today { color: @accent_ink; border: 1px solid @accent; }
+calendar > grid > label:selected { background: @accent; color: @on_accent; }
+calendar > header { border: none; background: transparent; }
+
+/* Stock GTK file and colour choosers */
+headerbar, actionbar > revealer > box, .dialog-action-area { background: @container; color: @text; border: 0 solid @line; }
+headerbar { border-bottom-width: 1px; min-height: 40px; padding: 0 12px; }
+.dialog-action-area { border-top-width: 1px; padding: 8px 12px; }
+filechooser, filechooser paned, filechooser columnview, filechooser listview, filechooser .view { background: @low; color: @text; }
+placessidebar, placessidebar list { background: @primary; min-width: 168px; }
+window.csd { outline: 1px solid @outline; outline-offset: -1px; }
+placessidebar row { padding: 4px 8px; margin: 0 8px 4px; border: 1px solid transparent; color: @muted; font-size: $F13; min-height: 24px; }
+placessidebar row:selected { background: @container; border-color: @accent; color: @text; }
+
+/* Pointing at things, and dragging them */
+entry:hover, spinbutton:hover, passwordentry:hover, switch:hover, checkbutton:hover > check, checkbutton:hover > radio { border-color: @outline; }
+scale > trough > slider:hover { background: @accent; }
+rubberband, columnview > rubberband, gridview > rubberband, flowbox > rubberband { background: alpha(@accent, 0.15); border: 1px solid @accent; }
+.drop:drop(active), row:drop(active), columnview row:drop(active), gridview > child:drop(active) { background: alpha(@accent, 0.25); outline: 1px solid @accent; outline-offset: -1px; }
+
+/* The main button of a toolbar keeps its colours, which the rule for all buttons there would take. */
+.toolbar button.suggested { background: @accent; border-color: @accent; color: @on_accent; }
+
+/* Calculator */
+button.key { min-width: 36px; min-height: 30px; padding: 2px; font-size: $F16; font-weight: 500; }
+button.key.op { background: @container; border-color: transparent; font-size: $F14; }
+button.key.op:hover, button.key.digit:hover { border-color: @accent; }
+button.key.digit { background: @high; border-color: transparent; }
+button.key.equals { background: @accent; border-color: @accent; color: @on_accent; font-weight: 700; }
+button.mode { background: transparent; border-color: transparent; color: @muted; }
+button.mode:hover { color: @text; background: @container; }
+button.mode:checked { background: @high; border-color: @accent; color: @text; }
+entry.sum { font-family: $MONO; font-size: $F28; min-height: 56px; padding: 4px 12px; }
+.result { font-size: $F16; padding: 0 12px; min-height: 24px; }
+.tight entry.sum { min-height: 44px; }
+.tight button.key { min-height: 24px; padding: 0; }
+.tight button.card { padding: 6px 12px; min-height: 22px; }
+button.bit { min-width: 13px; min-height: 22px; padding: 0 1px; border: none; background: transparent; color: @muted; font-family: $MONO; font-size: $F13; }
+button.bit:hover { background: @high; }
+button.bit.on { color: @accent_ink; font-weight: 700; }
+button.bit:disabled { color: @line; }
+.bit-number { font-family: $MONO; font-size: 9px; min-height: 14px; color: @muted; }
+.line { border-bottom: 1px solid @line; padding: 4px 0 8px 0; }
+button.dot-button { padding: 4px; min-width: 24px; min-height: 24px; }
+
+/* Shell */
+.desk-icon { padding: 8px 4px; border: 1px solid transparent; color: @on_primary; }
+.desk-icon:hover { background: alpha(@high, 0.75); border-color: @outline; }
+.desk-icon:selected { background: alpha(@accent, 0.25); border-color: @accent; }
+.desk-icon:drop(active), .taskbar button.task:drop(active) { border-left-color: @accent; background: @high; }
+.scrim { background: alpha(@primary, 0.9); }
+.sysbar { background: alpha(@primary, $BAR_ALPHA); border-bottom: 1px solid @line; padding: 0 16px; min-height: 35px; }
+.taskbar { background: alpha(@primary, $BAR_ALPHA); border: 0 solid @line; }
+.taskbar.bottom { border-top-width: 1px; padding: 0 12px; min-height: 47px; }
+.taskbar.top { border-bottom-width: 1px; padding: 0 12px; min-height: 47px; }
+.taskbar.left { border-right-width: 1px; padding: 12px 4px; min-width: 47px; }
+.taskbar.right { border-left-width: 1px; padding: 12px 4px; min-width: 47px; }
+.taskbar button { min-height: 30px; padding: 0 12px; }
+.left button, .right button { padding: 0 8px; }
+.taskbar button.task { background: transparent; border-color: transparent; color: @muted; font-size: $F12; font-weight: 600; letter-spacing: 0.5px; }
+.taskbar button.task:hover { background: @container; }
+.taskbar button.task.running { border-bottom-color: @accent; }
+.taskbar button.task.active { background: @container; border-color: @accent; color: @on_primary; }
+.taskbar button.start.open { background: @accent; border-color: @accent; color: @on_accent; }
+.start.open .square { background: @on_accent; }
+.taskbar button.search { background: @primary; min-width: 230px; font-family: $MONO; font-size: $F12; color: @muted; letter-spacing: 0; }
+.taskbar button.search:hover { border-color: @accent; }
+.taskbar button.tray { background: transparent; border-color: transparent; padding: 0 8px; color: @muted; }
+.taskbar button.tray:hover { background: @container; }
+.sysbar button.tray { background: transparent; border-color: transparent; padding: 0 8px; min-height: 26px; }
+.sysbar button.tray:hover { background: @container; }
+button.power { min-width: 96px; padding: 20px 12px; }
+/* Enter does what is marked, so the mark shows from the start and not only after Tab. */
+button.power:focus { border-color: @accent; }
+.taskbar button.desktop { min-width: 6px; padding: 0 2px; margin-left: 6px; border-left-color: @line; }
+progressbar > trough, progressbar > trough > progress { border: none; }
+.usage > trough, .usage > trough > progress { min-height: 8px; }
+.usage.full > trough > progress { background: @error; }
+.tile { background: @container; border: 1px solid @line; padding: 12px; }
+.tile.on { border-color: @accent; }
+.reveal { animation: enter 160ms cubic-bezier(0.2, 0, 0, 1); }
+.shake { animation: shake 240ms ease-out; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes shake { 20% { transform: translateX(-8px); } 45% { transform: translateX(7px); } 70% { transform: translateX(-4px); } 100% { transform: none; } }

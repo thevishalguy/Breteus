@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Breteus
+Description=Centred mark with a thin progress bar
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/breteus
+ScriptFile=/usr/share/plymouth/themes/breteus/breteus.script

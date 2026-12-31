@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Game Bar
+Comment=Record the screen, take screenshots and watch performance
+Exec=breteus-gamebar
+Icon=org.breteus.GameBar
+Categories=Utility;AudioVideo;Recorder;
+StartupNotify=false
+StartupWMClass=org.breteus.GameBar
+Keywords=game;screen;record;recording;capture;screenshot;fps;performance;video;

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=VPN
+Comment=Private connection through a server
+Exec=breteus-vpn
+Icon=org.breteus.Vpn
+Categories=Network;
+StartupNotify=true
+StartupWMClass=org.breteus.Vpn
+Keywords=wireguard;private;tunnel;proxy;

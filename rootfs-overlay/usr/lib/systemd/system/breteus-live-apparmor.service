@@ -1,0 +1,18 @@
+[Unit]
+Description=Load AppArmor profiles on the live system
+Documentation=man:apparmor(7)
+# The packaged unit skips live media, but Chrome and Flatpak cannot build their sandboxes without profiles.
+# Loading them takes seconds, so it happens behind the login screen. Installed systems use the packaged unit.
+ConditionPathExists=/run/live/medium
+ConditionSecurity=apparmor
+After=greetd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/lib/apparmor/apparmor.systemd reload
+Nice=19
+CPUWeight=idle
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Add 32-bit support, graphics libraries, Steam and Lutris. About 2 GB of downloads, so it is not part of the image.
+set -euo pipefail
+[ "$(id -u)" = 0 ] || exec sudo -- "$0" "$@"
+[ ! -d /run/live/medium ] || { echo "Install Breteus to a disk first: the live session keeps downloads in memory." >&2; exit 1; }
+dpkg --add-architecture i386
+apt-get update
+apt-get install -y mesa-vulkan-drivers mesa-vulkan-drivers:i386 libgl1-mesa-dri:i386 libvulkan1:i386 libgl1:i386 vulkan-tools gamemode mangohud steam-installer lutris
+# NVIDIA's 32-bit libraries must match the installed driver's version exactly.
+driver=$(dpkg-query -W -f '${db:Status-Status} ${Package}\n' 'libnvidia-gl-*' 2>/dev/null | sed -n 's/^installed //p' | head -n 1 || true) # no NVIDIA driver is fine
+if [ -n "$driver" ]; then apt-get install -y "$driver:i386"; fi
+echo "Ready. Start Steam from the Start menu, then turn on Proton in Steam > Settings > Compatibility."

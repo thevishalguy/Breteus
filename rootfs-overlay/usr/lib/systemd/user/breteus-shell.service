@@ -1,0 +1,16 @@
+[Unit]
+Description=Breteus shell
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+
+[Service]
+Type=dbus
+BusName=org.breteus.Shell
+# These follow the Breteus theme file; asking the portal for settings only delays them.
+Environment=GDK_DEBUG=no-portals
+ExecStart=/usr/bin/breteus-shell
+Restart=on-failure
+RestartSec=1
+# Apps started from the shell live in its group; one that runs out of memory must not take the desktop along.
+OOMPolicy=continue
+Slice=session.slice

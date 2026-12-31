@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Screen — MonolithOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#050505',
+        'on-primary': '#F5F5F4',
+        'primary-container': '#181715',
+        'on-primary-container': '#F5F5F4',
+        'secondary': '#24211D',
+        'on-secondary': '#E7E2DC',
+        'accent': '#F59E0B',
+        'on-accent': '#050505',
+        'accent-container': '#3B2806',
+        'on-accent-container': '#FCD34D',
+        'tertiary': '#38BDF8',
+        'on-tertiary': '#050505',
+        'surface': '#0B0A09',
+        'surface-container-lowest': '#050505',
+        'surface-container-low': '#12110F',
+        'surface-container': '#181614',
+        'surface-container-high': '#201D1A',
+        'surface-container-highest': '#2A2622',
+        'on-surface': '#F2EFE9',
+        'on-surface-variant': '#A8A095',
+        'outline': '#5C554C',
+        'outline-variant': '#2C2823',
+        'success': '#10B981',
+        'on-success': '#050505',
+        'warning': '#F59E0B',
+        'on-warning': '#050505',
+        'error': '#F87171',
+        'on-error': '#050505',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '2px',
+        'lg': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Work Sans"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '160ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface relative overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Architectural Wallpaper with Dark Scrim -->
+    <img src="images/image_1.png" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none">
+    <div class="absolute inset-0 bg-primary/60 pointer-events-none"></div>
+
+    <!-- Top System Bar (Shell Parity) -->
+    <header class="relative z-20 h-9 bg-primary border-b border-outline-variant px-gutter-lg flex items-center justify-between">
+      <div class="flex items-center gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2 h-2 bg-accent rounded-none inline-block"></span>
+          <span class="font-mono text-mono-sm text-on-primary tracking-wider" data-design-text-token="mono-sm">MONOLITH // HOME</span>
+        </div>
+        <nav aria-label="Application Menu" class="flex items-center gap-gutter-md font-label text-label-sm text-on-surface-variant">
+          <span class="text-on-primary" data-design-text-token="label-sm">Finder</span>
+          <span data-design-text-token="label-sm">File</span>
+          <span data-design-text-token="label-sm">View</span>
+          <span data-design-text-token="label-sm">Security</span>
+        </nav>
+      </div>
+
+      <div class="font-mono text-mono-sm text-on-primary tabular-nums" data-design-text-token="mono-sm">
+        Sat Dec 26 · 14:28
+      </div>
+
+      <div class="flex items-center gap-gutter-lg font-mono text-mono-sm text-on-surface-variant tabular-nums">
+        <span class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[15px] text-success" aria-hidden="true">shield_lock</span>
+          <span data-design-text-token="mono-sm">LUKS2</span>
+        </span>
+        <span class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[15px] text-success" aria-hidden="true">wifi</span>
+          <span data-design-text-token="mono-sm">Eduroam</span>
+        </span>
+        <span class="flex items-center gap-gutter-xs text-on-primary">
+          <span class="material-symbols-outlined text-[15px] text-accent" aria-hidden="true">battery_charging_90</span>
+          <span data-design-text-token="mono-sm">94%</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- OS Home Desktop Content -->
+    <main class="relative z-10 flex-1 p-section grid grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left 8 Columns: Greeting & Pinned Workspaces -->
+      <section aria-label="Home Overview" class="col-span-8 flex flex-col gap-gutter-xl">
+
+        <!-- Session Greeting -->
+        <div class="bg-primary/90 border border-outline-variant p-gutter-xl rounded-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-accent" data-design-text-token="mono-sm">SESSION ACTIVE · ADMIN USER</span>
+            <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">2 BACKGROUND JOBS</span>
+          </div>
+          <h1 class="font-headline text-headline-lg text-on-primary" data-design-text-token="headline-lg">Welcome back, Alex</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Resume your Rust parser lab, open CS-304 lecture notes, or launch a clean terminal workspace.
+          </p>
+        </div>
+
+        <!-- Pinned Student & Dev Workspaces -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PINNED WORKSPACES</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">3 ITEMS</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-md items-stretch">
+            <a href="#rust-lexer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container border border-accent p-gutter-lg rounded-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-accent text-[20px]" aria-hidden="true">code</span>
+                  <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">16/16 PASS</span>
+                </div>
+                <h3 class="font-title text-title-md text-on-primary pt-gutter-xs" data-design-text-token="title-md">rust-lexer</h3>
+                <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">~/projects/rust-lexer</p>
+              </div>
+              <span class="font-mono text-mono-sm text-accent" data-design-text-token="mono-sm">Open in Neovim →</span>
+            </a>
+
+            <a href="#cs304" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container border border-outline-variant hover:border-accent p-gutter-lg rounded-sm flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-tertiary text-[20px]" aria-hidden="true">description</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">CS-304</span>
+                </div>
+                <h3 class="font-title text-title-md text-on-primary pt-gutter-xs" data-design-text-token="title-md">Compiler Notes</h3>
+                <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">~/notes/cs304-notes.md</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Open in Obsidian →</span>
+            </a>
+
+            <a href="#os-kernel" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container border border-outline-variant hover:border-accent p-gutter-lg rounded-sm flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-on-surface text-[20px]" aria-hidden="true">memory</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">QEMU</span>
+                </div>
+                <h3 class="font-title text-title-md text-on-primary pt-gutter-xs" data-design-text-token="title-md">os-kernel</h3>
+                <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">~/labs/os-kernel</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Launch Shell →</span>
+            </a>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Right 4 Columns: Clock & Today's Deadlines -->
+      <aside aria-label="Home Widgets" class="col-span-4 flex flex-col gap-gutter-lg">
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-primary border border-outline-variant p-gutter-xl rounded-sm flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">LOCAL TIME · PST</span>
+          <div class="font-display text-display-lg text-on-primary tabular-nums" data-design-text-token="display-lg">14:28</div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Saturday, December 26</p>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-primary/95 border border-outline-variant p-gutter-lg rounded-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h2 class="font-title text-title-md text-on-primary" data-design-text-token="title-md">Today&#39;s Deadlines</h2>
+            <span class="font-mono text-mono-sm text-accent tabular-nums" data-design-text-token="mono-sm">2 DUE</span>
+          </header>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-sm bg-surface-container border border-outline-variant rounded-sm flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">CS-304 Pratt Parser Lab</span>
+              <span class="font-mono text-mono-sm text-accent tabular-nums" data-design-text-token="mono-sm">18:00</span>
+            </div>
+            <div class="p-gutter-sm bg-surface-container border border-outline-variant rounded-sm flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">MATH-241 Problem Set 6</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">21:00</span>
+            </div>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center gap-gutter-sm">
+            <button data-component-id="button-accent" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 px-gutter-md py-gutter-sm bg-accent text-on-accent border border-accent hover:opacity-90 rounded-sm font-label text-label-lg">
+              <span data-design-text-token="label-lg">Open Terminal</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-gutter-md py-gutter-sm bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high rounded-sm font-label text-label-lg">
+              <span data-design-text-token="label-lg">Lock</span>
+            </button>
+          </footer>
+        </article>
+
+      </aside>
+
+    </main>
+
+    <!-- Windows-like Bottom Taskbar (Shell Parity) -->
+    <footer aria-label="Taskbar" class="relative z-20 h-12 bg-primary border-t border-outline-variant px-gutter-md flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" class="h-8 px-gutter-md bg-surface-container border border-outline-variant hover:border-accent text-on-primary rounded-sm flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 bg-accent inline-block"></span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Start</span>
+        </button>
+
+        <div class="w-64 h-8 bg-surface-container-lowest border border-outline-variant focus-within:border-accent rounded-sm px-gutter-sm flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">search</span>
+          <input type="search" aria-label="Search OS" placeholder="Search apps, files, commands..." class="w-full bg-transparent border-0 text-on-surface placeholder-on-surface-variant focus:ring-0 p-0 font-mono text-mono-sm">
+        </div>
+
+        <div class="flex items-center gap-gutter-xs border-l border-outline-variant pl-gutter-md">
+          <button type="button" class="h-8 px-gutter-md bg-transparent border border-transparent hover:bg-surface-container text-on-surface-variant rounded-sm flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">code</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Neovim</span>
+          </button>
+          <button type="button" class="h-8 px-gutter-md bg-transparent border border-transparent hover:bg-surface-container text-on-surface-variant rounded-sm flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">terminal</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Alacritty</span>
+          </button>
+          <button type="button" class="h-8 px-gutter-md bg-transparent border border-transparent hover:bg-surface-container text-on-surface-variant rounded-sm flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Obsidian</span>
+          </button>
+          <button type="button" class="h-8 px-gutter-md bg-transparent border border-transparent hover:bg-surface-container text-on-surface-variant rounded-sm flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+        <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">wifi</span>
+        <span class="text-on-primary" data-design-text-token="mono-sm">14:28 · 12/26</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

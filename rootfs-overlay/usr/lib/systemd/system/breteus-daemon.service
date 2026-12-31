@@ -1,0 +1,15 @@
+[Unit]
+Description=Breteus system service
+After=dbus.socket systemd-tmpfiles-setup.service
+Before=greetd.service
+
+[Service]
+ExecStart=/usr/bin/breteus-daemon
+Restart=on-failure
+# It runs apt, useradd, ufw and the disk installer, so the file system must stay writable, /home included.
+NoNewPrivileges=no
+MemoryDenyWriteExecute=no
+RestrictRealtime=yes
+
+[Install]
+WantedBy=multi-user.target

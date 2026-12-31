@@ -1,0 +1,10 @@
+[Unit]
+Description=Read the most used apps into unused memory
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/breteus/preload
+Nice=19
+CPUSchedulingPolicy=idle
+IOSchedulingClass=idle
+Slice=background.slice

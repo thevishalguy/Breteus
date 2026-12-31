@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Android
+Comment=Run Android apps
+Exec=breteus-android %F
+Icon=org.breteus.Android
+Categories=System;Utility;
+StartupNotify=true
+StartupWMClass=org.breteus.Android
+MimeType=application/vnd.android.package-archive;application/x-android-bundle;
+Keywords=apk;aab;emulator;phone;waydroid;

@@ -1,0 +1,14 @@
+#!/bin/sh
+# Safe graphics: no kernel graphics driver, and the desktop draws on the CPU.
+set -e
+. /usr/share/grub/grub-mkconfig_lib
+kernel=$(ls /boot/vmlinuz-* | sort -V | tail -n 1)
+version=${kernel#/boot/vmlinuz-}
+root=$(${grub_probe} --target=fs_uuid /)
+cat <<G
+menuentry 'Safe Graphics Mode' --class breteus {
+  search --no-floppy --fs-uuid --set=root $(${grub_probe} --target=fs_uuid /boot)
+  linux $(make_system_path_relative_to_its_root "$kernel") root=UUID=$root ro quiet nomodeset breteus.safe
+  initrd $(make_system_path_relative_to_its_root "/boot/initrd.img-$version")
+}
+G

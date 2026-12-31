@@ -1,0 +1,9 @@
+[package]
+name = "breteus-apk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sha2 = "0.10"
+zip = { version = "8", default-features = false, features = ["deflate"] }

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install Breteus
+Comment=Install this system to a disk
+Exec=breteus-installer
+Icon=org.breteus.Installer
+Categories=System;
+StartupNotify=true
+StartupWMClass=org.breteus.Installer

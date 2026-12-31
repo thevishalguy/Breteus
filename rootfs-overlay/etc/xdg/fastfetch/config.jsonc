@@ -1,0 +1,5 @@
+{
+  "logo": { "source": "/usr/share/breteus/logo.txt", "type": "file", "color": { "1": "white", "2": "yellow" }, "padding": { "top": 1, "left": 2, "right": 4 } },
+  "display": { "separator": "  ", "color": { "keys": "yellow" } },
+  "modules": ["title", "separator", "os", "host", "kernel", "uptime", "packages", "shell", "display", "wm", "terminal", "cpu", "gpu", "memory", "disk", "localip"]
+}

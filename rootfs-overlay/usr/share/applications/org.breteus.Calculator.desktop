@@ -1,0 +1,27 @@
+[Desktop Entry]
+Type=Application
+Name=Calculator
+Comment=Normal, scientific, programmer and graphing calculator
+Exec=breteus-calculator
+Icon=org.breteus.Calculator
+Categories=Utility;Calculator;
+StartupNotify=true
+StartupWMClass=org.breteus.Calculator
+Keywords=calc;math;scientific;graph;plot;desmos;hex;binary;function;
+Actions=scientific;programmer;graph;lab;
+
+[Desktop Action scientific]
+Name=Scientific
+Exec=breteus-calculator --mode scientific
+
+[Desktop Action programmer]
+Name=Programmer
+Exec=breteus-calculator --mode programmer
+
+[Desktop Action graph]
+Name=Graph
+Exec=breteus-calculator --mode graph
+
+[Desktop Action lab]
+Name=Graph Lab
+Exec=breteus-calculator --mode lab

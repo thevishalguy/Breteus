@@ -1,0 +1,20 @@
+#!/bin/sh
+# Read what the browser and the apps start with into unused memory, so the first click does not wait for the disk.
+# Linux takes this memory back the moment anything else asks for it.
+set -eu
+free=$(awk '/^MemAvailable/{print $2}' /proc/meminfo)
+[ "$free" -gt 1000000 ] || exit 0
+lib=/usr/lib/x86_64-linux-gnu
+cd /opt/google/chrome
+for f in chrome resources.pak chrome_[12]00_percent.pak icudtl.dat v8_context_snapshot.bin locales/en-US.pak chrome_crashpad_handler liboptimization_guide_internal.so libLiteRt*.so \
+  WidevineCdm/_platform_specific/linux_x64/libwidevinecdm.so $lib/libgtk-3.so.0 $lib/libgdk-3.so.0 $lib/libnss3.so $lib/libnssckbi.so $lib/libfreeblpriv3.so $lib/libsoftokn3.so $lib/libsqlite3.so.0 \
+  $lib/libcups.so.2 $lib/libvte-2.91-gtk4.so.0 /usr/share/icons/Adwaita/cursors/progress /usr/share/icons/Adwaita/cursors/wait /usr/bin/breteus-*; do
+  if [ -r "$f" ]; then cat "$f" > /dev/null; fi
+done
+# Chrome opens these at every start, needed or not. They are large, and opening them reads just the parts it takes.
+python3 -c '
+import ctypes
+for name in ("radeon", "intel", "freedreno"):
+    try: ctypes.CDLL(f"libvulkan_{name}.so")
+    except OSError: pass
+'

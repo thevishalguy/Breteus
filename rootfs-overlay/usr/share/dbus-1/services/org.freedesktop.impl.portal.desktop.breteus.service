@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.freedesktop.impl.portal.desktop.breteus
+Exec=/usr/bin/breteus-dialog --portal
+SystemdService=breteus-portal.service

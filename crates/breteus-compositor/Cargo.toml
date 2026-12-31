@@ -1,0 +1,10 @@
+[package]
+name = "breteus-compositor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+breteus-config.workspace = true
+breteus-theme.workspace = true
+breteus-compositor-iface.workspace = true

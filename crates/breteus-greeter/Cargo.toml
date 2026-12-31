@@ -1,0 +1,14 @@
+[package]
+name = "breteus-greeter"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+breteus-ui.workspace = true
+breteus-ipc.workspace = true
+breteus-config.workspace = true
+gtk.workspace = true
+gtk4-session-lock = "0.5"
+glib-unix = "0.22"
+greetd_ipc = { version = "0.10.3", features = ["sync-codec"] }

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Voice Recorder
+Comment=Record the microphone
+Exec=breteus-recorder
+Icon=org.breteus.Recorder
+Categories=AudioVideo;Audio;Recorder;
+StartupNotify=true
+StartupWMClass=org.breteus.Recorder
+Keywords=audio;sound;microphone;record;voice;

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Comment=Run shell commands
+Exec=breteus-terminal
+Icon=org.breteus.Terminal
+Categories=System;TerminalEmulator;
+StartupNotify=true
+StartupWMClass=org.breteus.Terminal
+Keywords=shell;console;bash;zsh;command;

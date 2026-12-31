@@ -1,0 +1,7 @@
+[Unit]
+Description=Wait for the desktop to settle before reading apps ahead
+PartOf=graphical-session.target
+
+[Timer]
+OnActiveSec=6
+AccuracySec=1

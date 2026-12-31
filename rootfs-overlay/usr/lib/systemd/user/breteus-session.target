@@ -1,0 +1,6 @@
+[Unit]
+Description=Breteus desktop
+BindsTo=graphical-session.target
+After=graphical-session-pre.target
+Wants=graphical-session-pre.target breteus-shell.service breteus-polkit.service breteus-installer.service breteus-preload.timer xdg-desktop-autostart.target
+Before=xdg-desktop-autostart.target

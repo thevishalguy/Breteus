@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Breteus</vendor>
+  <action id="org.breteus.system.configure">
+    <description>Change system settings</description>
+    <message>Enter an administrator password to change system settings</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
+  </action>
+  <action id="org.breteus.packages.manage">
+    <description>Install, update or remove software</description>
+    <message>Enter an administrator password to install, update or remove software</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+  </action>
+  <action id="org.breteus.login.theme">
+    <description>Show your accent and wallpaper on the login screen</description>
+    <message>Change the login screen's look</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>yes</allow_active></defaults>
+  </action>
+  <action id="org.breteus.login.switch">
+    <description>Show the login screen for another user</description>
+    <message>Let another user log in</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>yes</allow_active></defaults>
+  </action>
+  <action id="org.breteus.android.apps">
+    <description>Install and remove apps in your Android</description>
+    <message>Change the apps in Android</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>yes</allow_active></defaults>
+  </action>
+  <action id="org.breteus.power.profile">
+    <description>Change the power profile</description>
+    <message>Change the power profile</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>yes</allow_active></defaults>
+  </action>
+  <action id="org.breteus.system.install">
+    <description>Erase a disk and install Breteus</description>
+    <message>Enter an administrator password to erase the disk and install Breteus</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+  </action>
+</policyconfig>

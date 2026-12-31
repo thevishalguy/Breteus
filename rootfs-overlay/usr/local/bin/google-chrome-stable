@@ -1,0 +1,24 @@
+#!/bin/sh
+# Chrome with native Wayland and the login keyring.
+set -- --ozone-platform-hint=auto --password-store=gnome-libsecret "$@"
+off=
+# Virtual and safe-mode graphics are drawn by the processor. Skip what only a graphics chip makes smooth, and the 3D drivers:
+# Chrome would read over 100 MB of them at every start without being able to use them.
+if systemd-detect-virt --vm --quiet || grep -qw breteus.safe /proc/cmdline; then
+  set -- --disable-gpu --disable-software-rasterizer --use-gl=disabled --disable-smooth-scrolling "$@"
+  off=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan
+  export GBM_BACKENDS_PATH=/nonexistent
+fi
+if [ "$(awk '/^MemTotal/{print $2}' /proc/meminfo)" -lt 4200000 ]; then
+  # Little memory: tabs share fewer processes. Sites stay isolated from each other.
+  set -- --renderer-process-limit=4 "$@"
+  # Start with Memory Saver on. It is Chrome's own switch under Settings > Performance.
+  state=${XDG_CONFIG_HOME:-$HOME/.config}/google-chrome/Local\ State
+  if [ ! -e "$state" ]; then
+    mkdir -p -m 700 "${state%/*}"
+    echo '{"performance_tuning":{"high_efficiency_mode":{"state":2}}}' > "$state"
+  fi
+fi
+# In a live session, 43 MB of models for Chrome's assistants would be downloaded into memory again after every start.
+if [ -d /run/live/medium ]; then off=${off:+$off,}OptimizationTargetPrediction,OptimizationHints,OptimizationHintsFetching,OptimizationGuideModelDownloading; fi
+exec /opt/google/chrome/google-chrome ${off:+--disable-features=$off} "$@"

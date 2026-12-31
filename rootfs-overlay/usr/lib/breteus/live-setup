@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# First boot of the live system: create its user. The login screen then asks for a password.
+set -euo pipefail
+id breteus >/dev/null 2>&1 || useradd -m -s /bin/bash -c "Breteus" -G sudo,audio,video,plugdev,netdev breteus
+mkdir -p /run/breteus
+# "L" and "NP" are accounts without a usable password.
+case $(passwd -S breteus | cut -d' ' -f2) in L|NP) touch /run/breteus/needs-password;; esac

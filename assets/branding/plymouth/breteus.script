@@ -1,0 +1,48 @@
+// Mark, wordmark and a 256x6 progress bar, as in the boot_screen design.
+Window.SetBackgroundTopColor(0.02, 0.02, 0.02);
+Window.SetBackgroundBottomColor(0.02, 0.02, 0.02);
+cx = Window.GetX() + Window.GetWidth() / 2;
+cy = Window.GetY() + Window.GetHeight() / 2;
+
+mark = Sprite(Image("mark.png"));
+mark.SetPosition(cx - Image("mark.png").GetWidth() / 2, cy - 100, 1);
+word = Sprite(Image("word.png"));
+word.SetPosition(cx - Image("word.png").GetWidth() / 2, cy - 4, 1);
+track = Sprite(Image("track.png"));
+track.SetPosition(cx - 128, cy + 48, 1);
+fill_image = Image("fill.png");
+fill = Sprite();
+fill.SetPosition(cx - 127, cy + 49, 2);
+
+shown = 0;
+fun draw(value) {
+  if (value > 1) value = 1;
+  if (value <= shown) return;
+  shown = value;
+  fill.SetImage(fill_image.Scale(Math.Int(254 * shown) + 1, 4));
+}
+// Plymouth learns the usual boot time; until it has, its estimate is slow, so the bar also eases with elapsed time.
+fun progress(duration, estimate) {
+  eased = duration / (duration + 6) * 0.9;
+  if (estimate < eased) estimate = eased;
+  draw(estimate);
+}
+Plymouth.SetBootProgressFunction(progress);
+fun quit() { draw(1); }
+Plymouth.SetQuitFunction(quit);
+
+note = Sprite();
+fun message(text) {
+  image = Image.Text(text, 0.65, 0.63, 0.61, 1, "Source Code Pro 11");
+  note.SetImage(image);
+  note.SetPosition(cx - image.GetWidth() / 2, cy + 76, 1);
+}
+Plymouth.SetMessageFunction(message);
+fun password(prompt, bullets) {
+  dots = "";
+  for (i = 0; i < bullets; i++) dots += "*";
+  message(prompt + " " + dots);
+}
+Plymouth.SetDisplayPasswordFunction(password);
+fun normal() { note.SetImage(Image.Text(" ", 0, 0, 0)); }
+Plymouth.SetDisplayNormalFunction(normal);

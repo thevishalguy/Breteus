@@ -1,0 +1,7 @@
+#!/bin/sh
+# Chrome and others open downloads through xdg-open. On a desktop it does not know, it guesses the file type
+# in its own way and hands everything it cannot place back to the browser. GIO uses the same types as Files.
+# Set for Chrome alone; the apps it opens may use the drivers.
+unset GBM_BACKENDS_PATH
+case ${1-} in ''|-*) exec /usr/bin/xdg-open "$@";; esac
+exec gio open "$@"

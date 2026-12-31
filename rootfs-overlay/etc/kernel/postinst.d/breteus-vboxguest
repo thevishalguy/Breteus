@@ -1,0 +1,19 @@
+#!/bin/sh
+# Build the repaired VirtualBox driver for a new kernel. Only VirtualBox machines need it; without it they use the kernel's own.
+set -eu
+kernel=$1 headers=/lib/modules/$1/build
+[ "${BRETEUS_BUILD:-}" = 1 ] || [ "$(systemd-detect-virt)" = oracle ] || exit 0
+# The kernel and its headers arrive in either order; the second of the two builds.
+[ -e "$headers/Makefile" ] && [ -e "/lib/modules/$kernel/modules.order" ] || exit 0
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+cp /usr/src/breteus-vboxguest/* "$work"
+if make -s -C "$headers" M="$work" modules >"$work/log" 2>&1; then
+  strip --strip-debug "$work/vboxguest.ko"
+  install -D -m 644 "$work/vboxguest.ko" "/lib/modules/$kernel/updates/breteus/vboxguest.ko"
+  depmod "$kernel"
+else
+  cat "$work/log" >&2
+  echo "breteus-vboxguest: could not build for $kernel; the kernel's own driver stays in use" >&2
+  [ "${BRETEUS_BUILD:-}" != 1 ]
+fi

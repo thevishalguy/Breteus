@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=File Viewer
+Comment=See what is inside any file from Windows, macOS or Linux
+Exec=breteus-viewer %F
+Icon=org.breteus.Viewer
+Categories=Utility;
+StartupNotify=true
+StartupWMClass=org.breteus.Viewer
+MimeType=application/octet-stream;
+Keywords=open;inspect;archive;disk image;registry;certificate;log;hex;3d;

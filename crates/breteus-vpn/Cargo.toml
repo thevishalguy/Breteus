@@ -1,0 +1,9 @@
+[package]
+name = "breteus-vpn"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+breteus-ui.workspace = true
+gtk.workspace = true

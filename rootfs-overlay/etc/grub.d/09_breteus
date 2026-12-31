@@ -1,0 +1,12 @@
+#!/bin/sh
+# Esc (or Shift, on legacy BIOS) within a second of the firmware handing over shows the menu.
+set -e
+cat <<'G'
+if keystatus --shift; then
+  set timeout_style=menu
+  set timeout=-1
+elif ! sleep --interruptible 1; then
+  set timeout_style=menu
+  set timeout=-1
+fi
+G

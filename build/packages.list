@@ -1,0 +1,193 @@
+# One package per line; "a | b" takes the first that exists in the archive.
+# Base
+systemd-sysv
+systemd-resolved
+systemd-timesyncd
+dbus
+dbus-user-session
+libpam-systemd
+sudo
+locales
+tzdata
+kmod
+udev
+initramfs-tools
+zstd
+console-setup
+keyboard-configuration
+xkb-data
+apparmor
+apparmor-utils
+ca-certificates
+ubuntu-keyring
+gnupg
+# Kernel, firmware, live boot
+linux-generic
+linux-firmware
+intel-microcode
+amd64-microcode
+live-boot
+live-boot-initramfs-tools
+# Installed systems boot through these; the installer unpacks them offline
+grub-common
+grub2-common
+grub-pc-bin
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
+efibootmgr
+parted
+dosfstools
+e2fsprogs
+rsync
+squashfs-tools
+# Desktop
+labwc
+xwayland
+greetd
+gammastep
+swayidle
+wlr-randr
+grim
+slurp
+wl-clipboard
+brightnessctl
+libgtk-4-1
+libgtk4-layer-shell0
+libvte-2.91-gtk4-0
+libgtksourceview-5-0
+webp-pixbuf-loader
+librsvg2-common
+adwaita-icon-theme
+hicolor-icon-theme
+# Adwaita-dark for GTK 3 apps, which are light without it
+gnome-themes-extra-data
+fonts-noto-core
+fonts-noto-color-emoji
+plymouth
+plymouth-label | plymouth-label-ft
+xdg-utils
+xdg-user-dirs
+shared-mime-info
+desktop-file-utils
+libglib2.0-bin
+at-spi2-core
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+xdg-desktop-portal-wlr
+polkitd
+pkexec
+gnome-keyring
+libpam-gnome-keyring
+libsecret-1-0
+# Libraries that downloaded apps (AppImages, Electron, Qt) expect the system to have
+libopengl0
+libglu1-mesa
+libxss1
+libnotify4
+libxcb-cursor0
+libxkbcommon-x11-0
+libayatana-appindicator3-1
+# Network and Bluetooth
+network-manager
+wpasupplicant
+wireless-regdb
+rfkill
+dnsmasq-base
+bluez
+ufw
+nftables
+# Audio
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+libspa-0.2-bluetooth
+alsa-utils
+alsa-ucm-conf
+rtkit
+# Graphics
+mesa-vulkan-drivers
+libgl1-mesa-dri
+libva2
+va-driver-all
+libvulkan1
+# Storage
+udisks2
+gvfs
+gvfs-backends
+gvfs-fuse
+exfatprogs
+ntfs-3g
+fuse3
+libfuse2t64 | libfuse2
+zip
+unzip
+libarchive-tools
+# Power and hardware
+power-profiles-daemon
+thermald
+upower
+usbutils
+pciutils
+ubuntu-drivers-common
+systemd-zram-generator
+# Virtual machines (started only inside a matching hypervisor)
+virtualbox-guest-utils
+qemu-guest-agent
+spice-vdagent
+open-vm-tools
+open-vm-tools-desktop
+# Software
+apt-utils
+flatpak
+unattended-upgrades
+software-properties-common
+# Video, music, photos and camera
+vlc
+amberol
+loupe
+# iPhone photos (HEIC)
+libheif-plugin-libde265
+gnome-snapshot
+# H.264 and AAC for screen recordings
+gstreamer1.0-plugins-ugly
+gstreamer1.0-libav
+# Readers behind the File Viewer: archives and disk images, PostScript, camera photos, Mac icons, registry hives, device trees, fonts; and an instrument set for MIDI
+7zip
+ghostscript
+dcraw
+icnsutils
+reglookup
+device-tree-compiler
+aapt
+gnome-font-viewer
+vlc-plugin-fluidsynth
+timgm6mb-soundfont
+# Terminal tools
+bash-completion
+zsh
+coreutils
+grep
+sed
+gawk
+findutils
+tar
+gzip
+xz-utils
+curl
+wget
+git
+openssh-client
+vim
+nano
+less
+man-db
+htop
+python3
+build-essential
+iproute2
+iputils-ping
+net-tools
+fastfetch | neofetch
+file

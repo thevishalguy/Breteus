@@ -1,0 +1,12 @@
+# Installed systems only; the live medium has its own menu.
+GRUB_DEFAULT=0
+GRUB_TIMEOUT_STYLE=hidden
+GRUB_TIMEOUT=0
+GRUB_RECORDFAIL_TIMEOUT=5
+GRUB_DISTRIBUTOR=Breteus
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash loglevel=0 rd.systemd.show_status=false rd.udev.log_priority=0 vt.global_cursor_default=0"
+GRUB_CMDLINE_LINUX=""
+GRUB_BACKGROUND=""
+GRUB_THEME=/boot/grub/themes/breteus/theme.txt
+GRUB_DISABLE_SUBMENU=y
+GRUB_DISABLE_OS_PROBER=true

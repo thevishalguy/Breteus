@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Notepad
+Comment=Edit text and code
+Exec=breteus-notepad %U
+Icon=org.breteus.Notepad
+Categories=Utility;TextEditor;
+StartupNotify=true
+StartupWMClass=org.breteus.Notepad
+MimeType=text/plain;text/markdown;text/x-csrc;text/x-c++src;text/x-python;text/x-rust;application/json;application/toml;application/xml;application/x-shellscript;
+Keywords=text;editor;code;

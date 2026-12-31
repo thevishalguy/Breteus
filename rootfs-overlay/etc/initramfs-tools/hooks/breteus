@@ -1,0 +1,12 @@
+#!/bin/sh
+# Keep the start-up image small: it is read through the firmware, which is slow, and unpacked before anything else happens.
+# Nothing here starts over a network, nouveau's firmware is huge, and live-boot's checksum tools are for a check nobody asks for.
+# All of it is on the real system and loads from there.
+[ "$1" != prereqs ] || exit 0
+sed -i -E '/^(nouveau|cxgb[34]i|netconsole|8021q|ipvlan|cdc_eem|ch9200|r8153_ecm|hv_netvsc)$|^=drivers\/net(\/|$)/d' "$__MODULES_TO_ADD"
+net=usr/lib/modules/$version/kernel/drivers/net
+if [ -d "$DESTDIR/$net" ]; then
+  find "$DESTDIR/$net" -name '*.ko*' -exec modinfo -F firmware {} + | sort -u | while read -r f; do rm -f "$DESTDIR/usr/lib/firmware/$f" "$DESTDIR/usr/lib/firmware/$f.zst"; done
+  rm -rf "${DESTDIR:?}/$net"
+fi
+rm -rf "${DESTDIR:?}/usr/lib/cargo/bin/coreutils" "$DESTDIR/usr/bin/md5sum" "$DESTDIR/usr/bin/sha256sum"

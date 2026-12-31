@@ -1,0 +1,7 @@
+[terminal]
+# The splash's own console: it stays in graphics mode for a seamless handoff, and Linux refuses to switch away from one that does.
+vt = 1
+
+[default_session]
+command = "breteus-compositor --kiosk breteus-greeter"
+user = "_greetd"

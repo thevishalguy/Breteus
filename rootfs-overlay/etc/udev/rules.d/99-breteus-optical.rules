@@ -1,0 +1,4 @@
+# Linux asks optical drives every two seconds whether the disc changed. In a virtual machine each question can stop the
+# processor for a quarter of a second: ask rarely there, and never when the system itself runs from the disc.
+ACTION!="remove", SUBSYSTEM=="block", KERNEL=="sr[0-9]*", PROGRAM="/usr/bin/systemd-detect-virt --vm", ATTR{events_poll_msecs}="30000"
+ACTION!="remove", SUBSYSTEM=="block", KERNEL=="sr[0-9]*", TEST=="/run/live/medium/live", ATTR{events_poll_msecs}="0"

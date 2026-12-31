@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# Erase DISK and install Breteus on it. Called by breteus-daemon with checked arguments; the password arrives on stdin.
+# Lines "@PERCENT message" drive the installer's progress bar.
+set -euo pipefail
+[ $# = 3 ] || { echo "usage: install-to-disk DISK HOSTNAME USERNAME < password" >&2; exit 2; }
+disk=$1 host=$2 user=$3
+IFS= read -r password
+step() { echo "@$1 $2"; }
+fail() { echo "$*"; exit 1; }
+
+image=/run/live/medium/live/filesystem.squashfs
+[ -r "$image" ] || fail "The installation image is missing."
+[ -b "$disk" ] || fail "$disk is not a disk."
+[ -z "$(lsblk -nro MOUNTPOINTS "$disk" | tr -d '[:space:]')" ] || fail "$disk is in use. Eject its volumes first."
+case $disk in *[0-9]) p=${disk}p;; *) p=$disk;; esac
+
+target=$(mktemp -d /run/breteus/target.XXXXXX)
+cleanup() {
+  for m in sys/firmware/efi/efivars sys proc dev/pts dev run boot/efi ''; do
+    if mountpoint -q "$target/$m"; then umount "$target/$m" || umount -l "$target/$m"; fi
+  done
+  rmdir "$target"
+}
+trap cleanup EXIT
+
+step 1 "Preparing the disk"
+wipefs -qa "$disk"
+# A BIOS boot partition and an EFI partition, so the disk starts on either kind of firmware.
+parted -s "$disk" mklabel gpt mkpart bios 1MiB 2MiB set 1 bios_grub on mkpart efi fat32 2MiB 514MiB set 2 esp on mkpart breteus ext4 514MiB 100%
+partprobe "$disk"
+udevadm settle --timeout=20
+for n in 2 3; do [ -b "$p$n" ] || fail "The new partitions did not appear."; done
+mkfs.vfat -F32 -n BRETEUS-EFI "${p}2" >/dev/null
+mkfs.ext4 -qF -L breteus "${p}3"
+mount "${p}3" "$target"
+
+step 5 "Copying the system"
+last=0
+unsquashfs -f -percentage -d "$target" "$image" 2>&1 | tr '\r' '\n' | while IFS= read -r line; do
+  if [[ $line =~ ^[[:space:]]*([0-9]+)[[:space:]]*$ ]]; then
+    now=$(( 5 + BASH_REMATCH[1] * 70 / 100 ))
+    if [ "$now" -gt "$last" ]; then last=$now; step "$now" "Copying the system"; fi
+  elif [ -n "$line" ]; then echo "$line"; fi
+done
+
+step 76 "Configuring"
+mkdir -p "$target/boot/efi"
+mount "${p}2" "$target/boot/efi"
+cat > "$target/etc/fstab" <<F
+UUID=$(blkid -s UUID -o value "${p}3") / ext4 defaults,noatime,errors=remount-ro 0 1
+UUID=$(blkid -s UUID -o value "${p}2") /boot/efi vfat umask=0077 0 1
+F
+echo "$host" > "$target/etc/hostname"
+printf '127.0.0.1 localhost\n127.0.1.1 %s\n::1 localhost ip6-localhost ip6-loopback\n' "$host" > "$target/etc/hosts"
+# A swap file as large as the memory and a little more lets the computer hibernate, and gives idle pages somewhere to go once compressed memory is full.
+# Its low priority keeps it second. On a small disk it stays at 2 GB, which only helps computers with little memory.
+memory=$(( $(awk '/^MemTotal/{print $2}' /proc/meminfo) / 1048576 + 1 ))
+free=$(( $(df --output=avail -k "$target" | tail -n 1) / 1048576 ))
+swap=$(( memory + 1 > 17 ? 17 : memory + 1 ))
+if [ "$free" -lt $(( swap + 9 )) ]; then if [ "$memory" -lt 6 ] && [ "$free" -ge 11 ]; then swap=2; else swap=0; fi; fi
+if [ "$swap" -gt 0 ]; then
+  fallocate -l "${swap}G" "$target/swapfile"
+  chmod 600 "$target/swapfile"
+  mkswap "$target/swapfile" >/dev/null
+  echo '/swapfile none swap sw,pri=1 0 0' >> "$target/etc/fstab"
+  # The start-up image looks here for a hibernated system, before any file system is open: hence the place on the disk.
+  sync
+  offset=$(filefrag -v "$target/swapfile" | awk '$1 == "0:" { sub(/[.][.].*/, "", $4); print $4; exit }')
+  [ -n "$offset" ] || fail "The swap file has no place on the disk."
+  mkdir -p "$target/etc/default/grub.d"
+  printf 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT resume=UUID=%s resume_offset=%s"\n' "$(blkid -s UUID -o value "${p}3")" "$offset" > "$target/etc/default/grub.d/breteus-hibernate.cfg"
+fi
+: > "$target/etc/machine-id"
+if [ -e /etc/vconsole.conf ]; then cp /etc/vconsole.conf "$target/etc/vconsole.conf"; fi
+cp -P /etc/localtime "$target/etc/localtime"
+
+mount --bind /dev "$target/dev"
+mount --bind /dev/pts "$target/dev/pts"
+mount -t proc proc "$target/proc"
+mount -t sysfs sys "$target/sys"
+mount -t tmpfs tmpfs "$target/run"
+efi=0
+if [ -d /sys/firmware/efi/efivars ] && mount -t efivarfs efivarfs "$target/sys/firmware/efi/efivars"; then efi=1; fi
+in_target() { chroot "$target" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 HOME=/root DEBIAN_FRONTEND=noninteractive "$@"; }
+
+rm -f "$target"/etc/systemd/system/multi-user.target.wants/breteus-live*.service "$target"/usr/lib/systemd/system/breteus-live*.service "$target/usr/lib/breteus/live-setup" "$target/usr/share/applications/org.breteus.Installer.desktop"
+in_target useradd -m -s /bin/bash -G sudo,audio,video,plugdev,netdev "$user"
+printf '%s:%s\n' "$user" "$password" | in_target chpasswd
+unset password
+
+step 80 "Removing live-session files"
+# INITRD=No skips a rebuild here; the next step does it once.
+in_target env INITRD=No dpkg --purge live-boot-initramfs-tools live-boot 2>&1 | tail -n 3
+step 84 "Building the start-up image"
+kernel=$(in_target sh -c 'ls /boot/vmlinuz-* | sort -V | tail -n 1'); kernel=${kernel#/boot/vmlinuz-}
+in_target update-initramfs -c -k "$kernel" 2>&1 | tail -n 3
+step 94 "Installing the boot loader"
+in_target grub-install --target=i386-pc "$disk" 2>&1
+# The fallback path starts even on firmware that forgets its boot entries.
+in_target grub-install --target=x86_64-efi --efi-directory=/boot/efi --uefi-secure-boot --removable --no-nvram 2>&1
+if [ "$efi" = 1 ]; then in_target grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=ubuntu --uefi-secure-boot 2>&1; fi
+in_target update-grub 2>&1
+sync
+step 100 "Finished"

@@ -1,0 +1,12 @@
+# A login screen on console %i, beside the sessions that are already open. breteus-daemon starts it for "Switch user".
+[Unit]
+Description=Breteus login screen on console %i
+After=systemd-user-sessions.service
+ConditionPathExists=/run/breteus/greetd-%i.toml
+
+[Service]
+ExecStart=greetd --config /run/breteus/greetd-%i.toml
+IgnoreSIGPIPE=no
+SendSIGHUP=yes
+TimeoutStopSec=30s
+KeyringMode=shared

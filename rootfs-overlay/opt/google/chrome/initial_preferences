@@ -1,0 +1,1 @@
+{ "browser": { "custom_chrome_frame": false }, "distribution": { "make_chrome_default_for_user": false, "suppress_first_run_default_browser_prompt": true } }

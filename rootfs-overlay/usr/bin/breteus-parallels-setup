@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Install Parallels Tools from the CD that Parallels Desktop attaches (Actions > Install Parallels Tools).
+set -euo pipefail
+[ "$(id -u)" = 0 ] || exec sudo -- "$0" "$@"
+[ "$(systemd-detect-virt --vm || true)" = parallels ] || { echo "This computer is not a Parallels virtual machine." >&2; exit 1; } # exits 1 on real hardware
+disc=
+for d in /dev/disk/by-label/*arallels*; do if [ -b "$d" ]; then disc=$d; fi; done
+[ -n "$disc" ] || { echo "Choose Actions > Install Parallels Tools in Parallels Desktop, then run this again." >&2; exit 1; }
+apt-get update
+apt-get install -y dkms build-essential "linux-headers-$(uname -r)"
+mnt=$(mktemp -d)
+trap 'umount "$mnt" 2>/dev/null || true; rmdir "$mnt"' EXIT # not mounted if mount itself failed
+mount -o ro "$disc" "$mnt"
+"$mnt/install" --install-unattended-with-deps
+echo "Parallels Tools are installed. Restart to use them."

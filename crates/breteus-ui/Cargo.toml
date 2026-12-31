@@ -1,0 +1,12 @@
+[package]
+name = "breteus-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+breteus-config.workspace = true
+breteus-theme.workspace = true
+breteus-ipc.workspace = true
+gtk.workspace = true
+async-channel = "2"

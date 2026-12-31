@@ -1,0 +1,56 @@
+# System-wide defaults. Each user's changes are saved in ~/.config/breteus/theme.toml and win over this file.
+[appearance]
+accent = "#F59E0B"
+wallpaper = "/usr/share/backgrounds/breteus/concrete.png"
+wallpaper_fit = "fill"        # fill, fit, center, span
+scrim = 0.7                   # darkness over the wallpaper, 0.0 to 1.0
+ui_font = "Work Sans"
+mono_font = "Source Code Pro"
+text_scale = 1.0
+animations = true
+
+[taskbar]
+position = "bottom"           # bottom, top, left, right
+autohide = false
+opacity = 1.0
+pinned = [
+  "org.breteus.Files.desktop", "google-chrome.desktop", "org.breteus.Terminal.desktop",
+  "org.breteus.Notepad.desktop", "org.breteus.TaskManager.desktop", "org.breteus.Settings.desktop",
+]
+
+# Right-click an app to pin it to these places.
+[start]
+pinned = [
+  "org.breteus.Files.desktop", "google-chrome.desktop", "org.breteus.Terminal.desktop",
+  "org.breteus.Notepad.desktop", "org.breteus.TaskManager.desktop", "org.breteus.Settings.desktop",
+]
+
+[home]
+pinned = ["org.breteus.Files.desktop", "google-chrome.desktop", "vlc.desktop"]
+
+[session]
+lock_after_minutes = 10       # 0 never locks
+keymap = "windows"            # windows, macos
+terminal_shell = "/bin/bash"
+workspaces = 4                # 1 to 9
+do_not_disturb = false
+
+[input]
+layout = "us"
+repeat_rate = 25
+repeat_delay = 600
+pointer_speed = 0.0
+natural_scroll = false
+tap_to_click = true
+
+[display]
+night_light = false
+night_temperature = 4000
+outputs = []
+
+# Screen recordings, made with the Game Bar (Super+G)
+[game_bar]
+sound = true                  # what the computer plays
+microphone = false
+pointer = true
+frame_rate = 30               # 30 or 60

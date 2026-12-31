@@ -1,0 +1,3 @@
+#!/bin/sh
+# Our driver would keep a removed kernel's folder alive.
+rm -rf "/lib/modules/${1:?}/updates/breteus"

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Task Manager
+Comment=Processes, performance and services
+Exec=breteus-taskmgr
+Icon=org.breteus.TaskManager
+Categories=System;Monitor;
+StartupNotify=true
+StartupWMClass=org.breteus.TaskManager
+Keywords=process;cpu;memory;kill;performance;

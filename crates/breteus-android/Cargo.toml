@@ -1,0 +1,11 @@
+[package]
+name = "breteus-android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+breteus-apk = { path = "../breteus-apk" }
+breteus-ipc.workspace = true
+breteus-ui.workspace = true
+gtk.workspace = true

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- File types of Windows and macOS that the shared database does not know by name, or takes for something else. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="text/x-windows-settings"><comment>Windows settings</comment><sub-class-of type="text/plain"/>
+    <glob pattern="*.inf" weight="70"/><glob pattern="*.rdp" weight="70"/><glob pattern="*.scf" weight="70"/><glob pattern="*.wsf" weight="70"/><glob pattern="*.wsh" weight="70"/><glob pattern="*.msc" weight="70"/></mime-type>
+  <mime-type type="application/x-breteus-view"><comment>File</comment>
+    <glob pattern="*.webarchive" weight="70"/><glob pattern="*.mobileconfig" weight="70"/><glob pattern="*.provisionprofile" weight="70"/><glob pattern="*.shortcut" weight="70"/><glob pattern="*.receipt" weight="70"/>
+    <glob pattern="*.dmp" weight="70"/><glob pattern="*.nls" weight="70"/><glob pattern="*.mod" weight="70"/><glob pattern="*.ips" weight="70"/><glob pattern="*.cat" weight="70"/><glob pattern=".Xauthority"/></mime-type>
+  <mime-type type="font/x-windows-mac"><comment>Font</comment><glob pattern="*.dfont" weight="70"/><glob pattern="*.fon" weight="70"/></mime-type>
+  <mime-type type="application/x-android-bundle"><comment>Android app bundle</comment><glob pattern="*.aab" weight="70"/></mime-type>
+  <mime-type type="audio/x-caf"><comment>Core Audio sound</comment><glob pattern="*.caf" weight="70"/></mime-type>
+  <mime-type type="model/vnd.collada+xml"><comment>3D model</comment><glob pattern="*.dae" weight="70"/></mime-type>
+  <mime-type type="model/vnd.usdz+zip"><comment>3D model</comment><glob pattern="*.usdz" weight="70"/></mime-type>
+</mime-info>

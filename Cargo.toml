@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+breteus-config = { path = "crates/breteus-config" }
+breteus-theme = { path = "crates/breteus-theme" }
+breteus-ui = { path = "crates/breteus-ui" }
+breteus-ipc = { path = "crates/breteus-ipc" }
+breteus-compositor-iface = { path = "crates/breteus-compositor-iface" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.9"
+libc = "0.2"
+gtk = { package = "gtk4", version = "0.11.5", features = ["v4_20"] }
+
+[profile.release]
+opt-level = "s"
+strip = true
+debug = false
+panic = "abort"
