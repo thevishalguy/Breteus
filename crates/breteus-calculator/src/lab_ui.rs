@@ -220,7 +220,7 @@ pub fn page() -> gtk::Widget {
     }));
     let web = button("desmos.com", &["flat"]);
     web.set_tooltip_text(Some("The original Desmos calculator, on its website"));
-    web.connect_clicked(|_| launch(&["google-chrome-stable", "https://www.desmos.com/calculator"]));
+    web.connect_clicked(|_| launch(&["chromium", "https://www.desmos.com/calculator"]));
 
     let help = wrapped("y = 2x · x² + y² = 9 · y < x · r = 3 sin(2θ) as theta · (1, 2) · (cos t, sin t) {0 < t < 2pi} · f(x) = … · f'(x) · {x < 0: −x, x} · sum(1/n^2, n, 1, 50) · int(f(u), u, 0, x)", &["body-sm", "muted"]);
     // Without a limit the text asks for the width of one long line.

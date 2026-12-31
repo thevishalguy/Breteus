@@ -54,7 +54,7 @@ if [ "$draft" = 1 ]; then log "Draft: $(du -h "$OUT" | cut -f1) $OUT"; exit 0; f
 mkdir -p "$PROJECT_DIR/dist"
 # Small blocks: WSL's Windows mounts fail with "Cannot allocate memory" on cp's large writes.
 cd "$PROJECT_DIR/dist"
-dd if="$OUT" of=breteus-amd64.iso.new bs=256K status=none
+dd if="$OUT" of=breteus-amd64.iso.new bs=64K status=none
 [ "$(sha256sum < "$OUT")" = "$(sha256sum < breteus-amd64.iso.new)" ] || die "the copy in dist/ differs from the built ISO"
 # In one step, so that a virtual machine running from the old file never sees half of each.
 mv -f breteus-amd64.iso.new breteus-amd64.iso || die "dist/breteus-amd64.iso is in use, probably by a virtual machine; shut it down and rename dist/breteus-amd64.iso.new"

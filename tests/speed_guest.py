@@ -2,7 +2,7 @@
 import json, os, re, signal, subprocess, sys, time
 
 PASSWORD = sys.argv[1]
-APPS = [("Terminal", "breteus-terminal"), ("Files", "breteus-files"), ("Settings", "breteus-settings"), ("Notepad", "breteus-notepad"), ("Task Manager", "breteus-taskmgr"), ("Chrome", "google-chrome-stable --no-first-run")]
+APPS = [("Terminal", "breteus-terminal"), ("Files", "breteus-files"), ("Settings", "breteus-settings"), ("Notepad", "breteus-notepad"), ("Task Manager", "breteus-taskmgr"), ("Chromium", "chromium --no-first-run")]
 
 
 def sh(cmd): return subprocess.run(cmd, shell=True, capture_output=True, text=True).stdout.strip()
@@ -76,5 +76,5 @@ for mode in ("first", "cold", "warm"):
         if mode == "cold": root("echo 3 > /proc/sys/vm/drop_caches")
         t, m = window(cmd)
         facts.setdefault(mode, {})[name] = t
-        if name == "Chrome": facts["memory_with_chrome"] = m
+        if name == "Chromium": facts["memory_with_chromium"] = m
 print(json.dumps(facts, indent=1))

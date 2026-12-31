@@ -63,20 +63,20 @@ try:
     check("VirtualBox machines get the repaired driver", "/updates/breteus/" in vm.run("modinfo -n vboxguest")[1], vm.run("modinfo -n vboxguest")[1])
 
     # Every app, opened the way a person does: Super+Space, name, Enter.
-    for title, process in [("terminal", "breteus-terminal"), ("settings", "breteus-settings"), ("task manager", "breteus-taskmgr"), ("notepad", "breteus-notepad"), ("files", "breteus-files"), ("voice recorder", "breteus-recorder"), ("file viewer", "breteus-viewer"), ("calculator", "breteus-calculator"), ("android", "breteus-android"), ("vpn", "breteus-vpn"), ("camera", "snapshot"), ("google chrome", "/opt/google/chrome/chrome")]:
+    for title, process in [("terminal", "breteus-terminal"), ("settings", "breteus-settings"), ("task manager", "breteus-taskmgr"), ("notepad", "breteus-notepad"), ("files", "breteus-files"), ("voice recorder", "breteus-recorder"), ("file viewer", "breteus-viewer"), ("calculator", "breteus-calculator"), ("android", "breteus-android"), ("vpn", "breteus-vpn"), ("camera", "snapshot"), ("chromium", "/usr/lib/chromium/chromium")]:
         empty = vm.pixels()[2]
         vm.keys("meta_l", "spc"); time.sleep(1.2); vm.type(title); time.sleep(1.2)
         if title == "terminal": vm.shot("06-search")
         vm.keys("ret")
         opened = vm.until(lambda: vm.running(process), 25)
         # The process alone does not prove that it drew a window, and keys pressed before that would miss it.
-        opened = opened and vm.until(lambda: vm.changed(empty) > (0.15 if "chrome" in process else 0.02), 40)
+        opened = opened and vm.until(lambda: vm.changed(empty) > (0.15 if "chromium" in process else 0.02), 40)
         time.sleep(3)
         vm.shot(f"07-{title.replace(' ', '-')}")
         check(f"{title} opens and stays open", opened and vm.running(process))
-        if "chrome" in process and opened:
+        if "chromium" in process and opened:
             mem = dict(re.findall(r"^(\w+):\s+(\d+)", vm.run("cat /proc/meminfo")[1], re.M))
-            facts["chrome_used_mb"] = (int(mem["MemTotal"]) - int(mem["MemAvailable"])) // 1024
+            facts["chromium_used_mb"] = (int(mem["MemTotal"]) - int(mem["MemAvailable"])) // 1024
         if title == "terminal" and opened:
             vm.type("uname -r > /tmp/smoke-terminal\n"); time.sleep(1); vm.type("clear; seq 100 130; ls /no-such-file /no-such-file-2\n"); time.sleep(2); vm.type("typed text is white")
             time.sleep(1); vm.shot("08-terminal-colours")
@@ -138,7 +138,7 @@ try:
     vm.until(lambda: vm.running("breteus-taskmgr") and vm.running("breteus-files"), 20); time.sleep(5)
     vm.shot("08-many-apps")
     vm.run("pkill -u breteus breteus-setting; pkill -u breteus breteus-taskmgr; pkill -u breteus breteus-notepad")
-    vm.run("pkill -u breteus chrome; pkill breteus-files; pkill breteus-terminal"); time.sleep(1)
+    vm.run("pkill -u breteus chromium; pkill breteus-files; pkill breteus-terminal"); time.sleep(1)
 
     # The Night Light and Focus Mode buttons of the Control Center.
     def warmth():

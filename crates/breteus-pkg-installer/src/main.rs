@@ -21,7 +21,7 @@ const MB: u64 = 1_000_000;
 
 fn main() -> glib::ExitCode {
     let app = application("org.breteus.PackageInstaller", gio::ApplicationFlags::HANDLES_OPEN | gio::ApplicationFlags::NON_UNIQUE);
-    app.connect_activate(|_| alert(None, "Nothing to install", "Open a downloaded app from Files or Chrome."));
+    app.connect_activate(|_| alert(None, "Nothing to install", "Open a downloaded app from Files or Chromium."));
     app.connect_open(|app, files, _| for f in files {
         let Some(path) = f.path() else { continue };
         let hold = app.hold();
@@ -302,7 +302,7 @@ fn ask_windows(path: PathBuf, kind: Windows) {
         let win = dialog(None, "Windows program", &format!("Run {}?", name_of(&path)), "It is made for Windows. Many of these programs work here, but not all. A Linux version works better.", Some(extra.upcast_ref()),
             &[("Cancel", ""), ("Look inside", ""), ("Find Linux version", ""), ("Run", "suggested")], move |i| match i {
             Some(1) => look_inside(&path),
-            Some(2) => launch(&["google-chrome-stable", &format!("https://flathub.org/apps/search?q={query}")]),
+            Some(2) => launch(&["chromium", &format!("https://flathub.org/apps/search?q={query}")]),
             Some(3) => {
                 if keep.is_active() && let Err(e) = register(&path, true) { alert(None, "It was not added to the Start menu", &e); }
                 let path = path.clone();

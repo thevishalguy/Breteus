@@ -64,6 +64,8 @@ hicolor-icon-theme
 gnome-themes-extra-data
 fonts-noto-core
 fonts-noto-color-emoji
+# Same widths as Arial, Times New Roman and Courier New
+fonts-liberation
 plymouth
 plymouth-label | plymouth-label-ft
 xdg-utils
@@ -153,6 +155,8 @@ gnome-snapshot
 # H.264 and AAC for screen recordings
 gstreamer1.0-plugins-ugly
 gstreamer1.0-libav
+# The build makes the index of plug-ins with it
+gstreamer1.0-tools
 # Readers behind the File Viewer: archives and disk images, PostScript, camera photos, Mac icons, registry hives, device trees, fonts; and an instrument set for MIDI
 7zip
 ghostscript

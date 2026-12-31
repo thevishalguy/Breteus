@@ -1,4 +1,4 @@
-//! `org.freedesktop.impl.portal.FileChooser`: open and save dialogs for Chrome, Flatpaks and other portal clients.
+//! `org.freedesktop.impl.portal.FileChooser`: open and save dialogs for Chromium, Flatpaks and other portal clients.
 #![allow(deprecated)] // GtkFileDialog would call back into this portal; GtkFileChooserDialog draws the dialog itself.
 use breteus_ui::{gtk, gtk::{gio, glib, prelude::*}};
 use std::{collections::HashMap, os::unix::ffi::OsStrExt, path::Path};

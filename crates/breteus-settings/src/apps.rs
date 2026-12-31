@@ -85,15 +85,15 @@ fn fill(list: &gtk::Box) {
     }, glib::clone!(#[weak] list, move |apps: Vec<((String, PathBuf, String), Origin)>| {
         clear_box(&list);
         for ((name, file, exec), origin) in apps {
-            let kind = match &origin { Origin::Deb(p) => format!("Package {p}"), Origin::Flatpak(i) => format!("Flatpak {i}"), Origin::AppImage => "AppImage".into(), Origin::Web => "Chrome web app".into(), Origin::Windows => "Windows program".into(), Origin::User => "Personal launcher".into(), Origin::System => "Part of Breteus".into() };
+            let kind = match &origin { Origin::Deb(p) => format!("Package {p}"), Origin::Flatpak(i) => format!("Flatpak {i}"), Origin::AppImage => "AppImage".into(), Origin::Web => "Web app".into(), Origin::Windows => "Windows program".into(), Origin::User => "Personal launcher".into(), Origin::System => "Part of Breteus".into() };
             let own = matches!(origin, Origin::System) || matches!(&origin, Origin::Deb(p) if ["labwc", "foot"].contains(&p.as_str()));
-            let remove = button(if matches!(origin, Origin::Web) { "Manage in Chrome" } else { "Uninstall" }, if matches!(origin, Origin::Web) { &[] } else { &["destructive"] });
+            let remove = button(if matches!(origin, Origin::Web) { "Manage in Chromium" } else { "Uninstall" }, if matches!(origin, Origin::Web) { &[] } else { &["destructive"] });
             remove.set_visible(!own);
             let origin = Rc::new(origin);
             let title = name.clone();
             remove.connect_clicked(glib::clone!(#[weak] list, move |b| {
-                // Chrome tracks its own web apps; deleting the launcher would leave the app installed.
-                if matches!(*origin, Origin::Web) { return launch(&["google-chrome", "chrome://apps"]); }
+                // Chromium tracks its own web apps; deleting the launcher would leave the app installed.
+                if matches!(*origin, Origin::Web) { return launch(&["chromium", "chrome://apps"]); }
                 let (origin, file, exec, b2) = (origin.clone(), file.clone(), exec.clone(), b.clone());
                 confirm(window_of(b).as_ref(), &format!("Uninstall {title}?"), "Your documents are kept.", "Uninstall", glib::clone!(#[weak] list, move || uninstall(&b2, &origin, &file, &exec, &list)));
             }));

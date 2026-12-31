@@ -16,11 +16,12 @@ in_root() { chroot "$ROOT" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin LA
 log "Overlay and binaries"
 # base-files owns this file; the diversion keeps Breteus' copy through upgrades.
 in_root dpkg-divert --quiet --local --no-rename --divert /usr/lib/os-release.ubuntu --add /usr/lib/os-release
+# Linux Mint's first settings open its own website.
+in_root dpkg-divert --quiet --local --rename --divert /etc/chromium/master_preferences.mint --add /etc/chromium/master_preferences
 # The project may sit on a file system without Unix modes, so set them here.
 ( cd "$PROJECT_DIR/rootfs-overlay" && find . -type f -print0 | while IFS= read -r -d '' f; do install -D -o root -g root -m 644 "$f" "$ROOT/$f"; done )
-chmod 755 "$ROOT"/usr/lib/breteus/* "$ROOT"/usr/bin/breteus-*-setup "$ROOT"/usr/local/bin/{google-chrome-stable,xdg-open} "$ROOT"/etc/grub.d/*breteus* "$ROOT/etc/initramfs-tools/hooks/breteus" "$ROOT"/etc/kernel/*.d/breteus-vboxguest
+chmod 755 "$ROOT"/usr/lib/breteus/* "$ROOT"/usr/bin/breteus-*-setup "$ROOT"/usr/local/bin/{chromium,xdg-open} "$ROOT"/etc/grub.d/*breteus* "$ROOT/etc/initramfs-tools/hooks/breteus" "$ROOT"/etc/kernel/*.d/breteus-vboxguest
 install -m 755 /work/bin/breteus-* "$ROOT/usr/bin/"
-ln -sfn google-chrome-stable "$ROOT/usr/local/bin/google-chrome"
 ln -sfn ../usr/lib/os-release "$ROOT/etc/os-release"
 
 log "Branding"
@@ -34,17 +35,17 @@ put usr/share/plymouth/themes/breteus "$A"/branding/plymouth/*
 put boot/grub/themes/breteus "$A"/branding/grub/*
 
 log "Launchers"
-# Same launcher ids, so these take priority; Chrome then starts through the wrapper.
+# Same launcher ids, so these take priority.
 install -d "$ROOT/usr/local/share/applications"
-for f in "$ROOT"/usr/share/applications/{google-chrome,com.google.Chrome}.desktop; do
-  if [ -e "$f" ]; then sed 's|/usr/bin/google-chrome-stable|/usr/local/bin/google-chrome-stable|' "$f" > "$ROOT/usr/local/share/applications/${f##*/}"; fi
-done
 # Names that say what the app does. VLC 3 shows video inside its window only through X11; it stays off the internet until asked.
 rename() { sed "/^Name\[/d; 0,/^Name=/s/^Name=.*/Name=$2/" "$ROOT/usr/share/applications/$1.desktop" > "$ROOT/usr/local/share/applications/$1.desktop"; }
 rename io.bassi.Amberol "Music Player"
 rename org.gnome.Loupe "Photo Viewer"
 rename org.gnome.Snapshot "Camera"
 rename vlc "VLC Media Player"
+rename chromium-browser "Chromium"
+sed -i 's|^Exec=chromium|Exec=/usr/local/bin/chromium|' "$ROOT/usr/local/share/applications/chromium-browser.desktop"
+grep -q '^Exec=/usr/local/bin/chromium %U' "$ROOT/usr/local/share/applications/chromium-browser.desktop" || die "Chromium's launcher changed; adjust the line above"
 sed -i 's|^Exec=/usr/bin/vlc|Exec=env QT_QPA_PLATFORM=xcb /usr/bin/vlc --no-qt-privacy-ask --no-metadata-network-access --no-qt-video-autoresize|; s|^TryExec=.*||' "$ROOT/usr/local/share/applications/vlc.desktop"
 grep -q '^Exec=env QT' "$ROOT/usr/local/share/applications/vlc.desktop" || die "VLC's launcher changed; adjust the line above"
 # Command-line tools that ship launchers nobody needs in the Start menu. They must not open files either: they need a terminal.

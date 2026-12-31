@@ -14,19 +14,19 @@ position = "bottom"           # bottom, top, left, right
 autohide = false
 opacity = 1.0
 pinned = [
-  "org.breteus.Files.desktop", "google-chrome.desktop", "org.breteus.Terminal.desktop",
+  "org.breteus.Files.desktop", "chromium-browser.desktop", "org.breteus.Terminal.desktop",
   "org.breteus.Notepad.desktop", "org.breteus.TaskManager.desktop", "org.breteus.Settings.desktop",
 ]
 
 # Right-click an app to pin it to these places.
 [start]
 pinned = [
-  "org.breteus.Files.desktop", "google-chrome.desktop", "org.breteus.Terminal.desktop",
+  "org.breteus.Files.desktop", "chromium-browser.desktop", "org.breteus.Terminal.desktop",
   "org.breteus.Notepad.desktop", "org.breteus.TaskManager.desktop", "org.breteus.Settings.desktop",
 ]
 
 [home]
-pinned = ["org.breteus.Files.desktop", "google-chrome.desktop", "vlc.desktop"]
+pinned = ["org.breteus.Files.desktop", "chromium-browser.desktop", "vlc.desktop"]
 
 [session]
 lock_after_minutes = 10       # 0 never locks

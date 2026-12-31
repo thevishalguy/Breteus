@@ -15,7 +15,7 @@ while [ $# -gt 0 ]; do
 done
 case $arch in
   amd64) ;;
-  # An arm64 image needs ports.ubuntu.com, no BIOS stage, no Chrome (Google publishes none) and an arm64 or emulated build root.
+  # An arm64 image needs ports.ubuntu.com, no BIOS stage, another source for Chromium and an arm64 or emulated build root.
   arm64) die "arm64 images are not implemented yet; see 'Apple Silicon' in README.md";;
   *) die "unknown architecture: $arch";;
 esac

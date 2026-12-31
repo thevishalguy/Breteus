@@ -1,15 +1,15 @@
 # Breteus 1.0 build report
 
-Built 2026-12-28 from this folder on Windows 11 with WSL2.
+Built 2026-12-31 from scratch from this folder on Windows 11 with WSL2.
 
 | | |
 |---|---|
-| File | `breteus-amd64.iso`, 1,856,493,568 bytes (1.73 GiB) |
-| SHA-256 | `bc7a9ddb3ca36721ce9006f0dda4c923a973959534d4493bb1d8f7e92c167c90` |
+| File | `breteus-amd64.iso`, 1,831,286,784 bytes (1.71 GiB) |
+| SHA-256 | `c2a91bbed6a83e305f1962cc1add745defc1e45bc725b1c5ff3eeed44e8c9c4c` |
 | Base | Ubuntu 26.04 LTS, kernel 7.0.0-56-generic |
-| Packages | 1,034 |
-| Unpacked system | 4.6 GB, of which Windows programs take 1.1 GB |
-| Google Chrome | 159.0.8154.112 |
+| Packages | 1,032 |
+| Unpacked system | 4.5 GB, of which Windows programs take 1.1 GB |
+| Chromium | 159.0.8154.112, from Linux Mint |
 | Media apps | VLC 3.0.23, Amberol 2025.1 (Music Player), Loupe 50.0 (Photo Viewer), Snapshot 50.0 (Camera) |
 | Windows programs | Wine 11.0 with Wine Mono 10.4.1 and Wine Gecko 2.47.4, from WineHQ |
 | Android | Waydroid 1.6.3. Android itself is downloaded at first use |
@@ -21,32 +21,49 @@ QEMU, 1 core and 2048 MB unless noted.
 
 | Test | Result |
 |---|---|
-| `tests/smoke-test-qemu.sh bios` | 52 of 52 on the second run. On the first, the new recording check counted from too early; the test was corrected |
+| `tests/smoke-test-qemu.sh bios` | 52 of 52 |
 | `tests/smoke-test-qemu.sh uefi` | 52 of 52 |
 | `tests/smoke-test-qemu.sh secure` (Secure Boot on) | 53 of 53 |
-| `tests/install-test-qemu.sh` (installs, starts the disk on BIOS, UEFI and Secure Boot; switches users, hibernates and resumes) | 23 of 23, installed in 137 s |
-| `tests/apps-test-qemu.sh` (a `.deb` with dependencies, AppImages and a Flatpak through the desktop; an archive, a photo, a song and VLC; a 32-bit Windows installer and its program, a 64-bit Windows program and a broken one; a second user) | 29 of 29 |
+| `tests/install-test-qemu.sh` (installs, starts the disk on BIOS, UEFI and Secure Boot; switches users, hibernates and resumes) | All passed |
+| `tests/apps-test-qemu.sh` (a `.deb` with dependencies, AppImages and a Flatpak through the desktop; an archive, a photo, a song and VLC; a 32-bit Windows installer and its program, a 64-bit Windows program and a broken one; a second user) | 29 of 29 on the second run. On the first, a slow internet connection ran into the time limit for the Flatpak; the test now waits longer |
 | `tests/file-types-test.sh` | 327 of 327 files, all 309 names in the list |
 | `build/check.sh test` | 108 of 108 |
 | `build/check.sh lint` (clippy, warnings are errors) | clean |
 
 | Live session on 1 core and 2048 MB | BIOS | UEFI |
 |---|---|---|
-| Login screen drawn, from power-on | 19 s | 41 s |
-| Memory in use, idle desktop (goal: 450 MB or less) | 384 MB | 388 MB |
-| Memory in use with Chrome just started, showing its terms | 500 MB | 509 MB |
+| Login screen drawn, from power-on | 28 s | 29 s |
+| Memory in use, idle desktop (goal: 450 MB or less) | 416 MB | 397 MB |
+| Memory in use with Chromium just started, showing a new tab | 637 MB | 616 MB |
+
+During the BIOS smoke test another program filled this computer's memory, and the login screen took 76 s; the 28 s are from a start afterwards.
 
 The smoke test covers: dark boot with the splash, password setup and login, the desktop, idle memory, a sleeping processor, 12 apps, a command in Terminal, its three colours, pasting with Ctrl+V, Super+R, the Performance power profile, the load history, a firewall rule, the firewall reset, adding and removing workspaces, Alt+F4, night light, focus mode, the Game Bar with a recording and a screenshot, live accent and wallpaper change, lock and unlock with a wrong and the right password, failed services, critical journal entries, crashes, AppArmor and Flathub.
 
+## Chromium instead of Google Chrome
+
+Google does not allow others to pass Chrome on, so a public image cannot contain it. Chromium comes from Linux Mint's archive, which had the same version as Chrome on the day of the build; Debian's and the xtradeb archive were three versions behind, and Ubuntu's own package needs snap.
+
+By hand in QEMU, on this exact file:
+
+- The default browser for links and web pages, also from Start's search; its own icon on Home and in the taskbar; no start page of Linux Mint
+- An H.264 video in a page plays; AAC, MP3, VP9 and AV1 are reported as supported. No Widevine, so Netflix and similar services do not play
+- A downloaded `.deb` clicked in Chromium opens the Breteus installer
+- A web page installed as an app appears in Start and opens in its own window with its icon
+- The sandbox is on. Google's test page for harmful sites is blocked, but only once the lists have arrived, a few minutes after the very first start
+- The automatic updates accept Linux Mint's archive for Chromium. No update was waiting, so none was installed
+
+Found on the way and fixed: the list of packages lacked two that the build folder still had from earlier work, so a build from a fresh copy of the source failed.
+
 ## Game Bar
 
-By hand in QEMU with one core and 2 GB, on the programs of this build:
+By hand in QEMU with one core and 2 GB, on the build of 28 December:
 
 - A recording of 15.8 s with a test tone, examined with ffprobe: H.264 1280×800, 256 frames that match what the window drew, AAC, both tracks from 0 to the end, the 8 s tone without a gap
 - The microphone, replaced by a tone, is in the recording and silent from the moment of muting. The real microphone was not used
 - Super+G over a full-screen window; the recording display hides there, the line of figures stays and lets the pointer through
 - Stopping from the bar, from the keys and by a change of the screen size (the file is complete each time); a second screen; a click on "Recording saved" plays it in VLC
-- In VirtualBox, on this exact file: the bar opens, and the very first recording after a start is complete, with sound. The recorder took 11% of the core while little moved. The recording display keeps a small empty space at its right, a blemish left as it is
+- In VirtualBox, on the same build: the bar opens, and the very first recording after a start is complete, with sound. The recorder took 11% of the core while little moved. The recording display keeps a small empty space at its right, a blemish left as it is
 - Load on one core of this laptop: about a third for the recorder at 1280×800 with 15 to 20 changes a second. The bar takes 54 MB while open, nothing when closed
 
 Found on the way and fixed: the very first recording lost its first ten seconds, because GStreamer first made an index of its plug-ins. The index now comes with the system, which also helps Camera and Music Player.
@@ -55,7 +72,7 @@ Not tried: a real game, a real graphics card, 60 frames per second under load, t
 
 ## Windows programs, night light and focus mode
 
-By hand in QEMU with one core and 2 GB, on builds of the same day; the Discord and `.msi` rows on the build just before this one.
+By hand in QEMU with one core and 2 GB, on builds of 28 December.
 
 | Program | Kind | Result |
 |---|---|---|
@@ -67,7 +84,7 @@ By hand in QEMU with one core and 2 GB, on builds of the same day; the Discord a
 | Discord | Squirrel installer, Electron app | Installs and starts; tried up to its own update, without an account. Its loading animation is a black window |
 | 7-Zip 25.01 | `.msi` package | Its setup opens; not carried out |
 | Python 3.12, Git 2.47, Telegram, WinRAR, Steam, Firefox, Spotify | installers | Their setups open; not carried out. AnyDesk opens and connects |
-| Google Chrome for Windows | installer | **Fails**: "Startup error: 0x124fb". Use the Chrome that is already there |
+| Google Chrome for Windows | installer | **Fails**: "Startup error: 0x124fb". Use Chromium |
 
 The first program prepared the Windows folder in 66 seconds and 540 MB. With it and Notepad++ open, 1.1 of the 2 GB were in use; most of that is the folder itself, which the live session keeps in memory.
 
@@ -221,7 +238,8 @@ The audit found and fixed:
 - `breteus-parallels-setup`; a game in Steam; Blender and OBS with a real graphics card
 - Windows programs other than those above: games, sound, printing, Microsoft Office, Adobe programs
 - Night light on a real graphics card
-- Chrome web apps, the unattended updates themselves
+- The unattended updates themselves
+- This build in VirtualBox
 
 ## Differences from the brief
 

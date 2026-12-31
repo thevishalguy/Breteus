@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# debootstrap Ubuntu and install every package in packages.list plus Google Chrome.
+# debootstrap Ubuntu and install every package in packages.list plus Chromium.
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 [ "${IN_BRETEUS_ENV:-}" = 1 ] || exec "$PROJECT_DIR/build/in-env.sh" build/02-bootstrap-rootfs.sh "$@"
 ROOT=/work/rootfs
@@ -80,12 +80,19 @@ log "Installing ${#packages[@]} packages"
 in_root apt-get install -qy --no-install-recommends "${packages[@]}"
 in_root apt-get full-upgrade -qy --no-install-recommends
 
-log "Google Chrome"
-curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor --yes -o "$ROOT/usr/share/keyrings/google-chrome.gpg"
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] https://dl.google.com/linux/chrome/deb/ stable main" > "$ROOT/etc/apt/sources.list.d/google-chrome.list"
+log "Chromium"
+# Ubuntu's own package needs snap, and Google Chrome may not be passed on in an image. Linux Mint builds Chromium from every
+# Chrome release. Its archive may only provide this one package. Only the key with this fingerprint is taken from the key server.
+key=302F0738F465C1535761F965A6616109451BBBF2
+keys=$(mktemp -d)
+curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x$key" | gpg --homedir "$keys" --quiet --import
+gpg --homedir "$keys" --export "$key" > "$ROOT/usr/share/keyrings/linuxmint.gpg"
+rm -rf "$keys"
+[ -s "$ROOT/usr/share/keyrings/linuxmint.gpg" ] || die "the key server did not send Linux Mint's key $key"
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/linuxmint.gpg] http://packages.linuxmint.com zena upstream" > "$ROOT/etc/apt/sources.list.d/chromium.list"
+printf 'Package: *\nPin: origin packages.linuxmint.com\nPin-Priority: -10\n\nPackage: chromium\nPin: origin packages.linuxmint.com\nPin-Priority: 500\n' > "$ROOT/etc/apt/preferences.d/breteus-chromium"
 in_root apt-get update -q
-# From Google's signed repository, so apt verifies it; the plain .deb URL carries the same package unverified.
-in_root apt-get install -qy --no-install-recommends google-chrome-stable
+in_root apt-get install -qy --no-install-recommends chromium
 
 log "Waydroid"
 # The container that Android apps run in. Its archive may only provide its own few packages.

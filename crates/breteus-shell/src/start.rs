@@ -97,7 +97,7 @@ impl Start {
             if let Some(r) = this.results.row_at_index(at) { this.results.select_row(Some(&r)); }
             this.stack.visible_child_name().as_deref() == Some("results")
         }));
-        // Fires for .deb, Flatpak and AppImage launchers and for Chrome web apps written to ~/.local/share/applications.
+        // Fires for .deb, Flatpak and AppImage launchers and for Chromium web apps written to ~/.local/share/applications.
         let monitor = gio::AppInfoMonitor::get();
         monitor.connect_changed(glib::clone!(#[weak] this, move |_| { this.stale.set(true); if this.overlay.window.is_visible() { this.fill(); this.update(); } }));
         std::mem::forget(monitor);
@@ -212,7 +212,7 @@ impl Start {
         ranked.sort_by_key(|r| -r.0);
         out.extend(ranked.into_iter().take(14).map(|r| r.1));
         let url = format!("https://www.google.com/search?q={}", glib::Uri::escape_string(query, None, false));
-        out.push(Item { icon: icon("public", 20), title: format!("Search the web for “{query}”"), detail: "Google Chrome".into(), run: Rc::new(move || launch(&["google-chrome-stable", &url])), app: None });
+        out.push(Item { icon: icon("public", 20), title: format!("Search the web for “{query}”"), detail: "Chromium".into(), run: Rc::new(move || launch(&["chromium", &url])), app: None });
         out
     }
 

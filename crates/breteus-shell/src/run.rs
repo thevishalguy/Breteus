@@ -5,7 +5,7 @@ use std::{cell::RefCell, path::{Path, PathBuf}};
 
 const NAMES: [(&str, &str); 32] = [("cmd", "breteus-terminal"), ("powershell", "breteus-terminal"), ("pwsh", "breteus-terminal"), ("wt", "breteus-terminal"), ("explorer", "breteus-files"),
     ("notepad", "breteus-notepad"), ("calc", "breteus-calculator"), ("write", "breteus-notepad"), ("wordpad", "breteus-notepad"), ("taskmgr", "breteus-taskmgr"), ("resmon", "breteus-taskmgr"), ("perfmon", "breteus-taskmgr"), ("services.msc", "breteus-taskmgr"),
-    ("chrome", "google-chrome-stable"), ("msedge", "google-chrome-stable"), ("iexplore", "google-chrome-stable"), ("diskmgmt.msc", "breteus-files computer:///"), ("control", "breteus-settings"),
+    ("chrome", "chromium"), ("msedge", "chromium"), ("iexplore", "chromium"), ("diskmgmt.msc", "breteus-files computer:///"), ("control", "breteus-settings"),
     ("msconfig", "breteus-settings --page apps"), ("appwiz.cpl", "breteus-settings --page apps"), ("ncpa.cpl", "breteus-settings --page network"), ("desk.cpl", "breteus-settings --page displays"),
     ("timedate.cpl", "breteus-settings --page time"), ("mmsys.cpl", "breteus-settings --page sound"), ("main.cpl", "breteus-settings --page input"), ("firewall.cpl", "breteus-settings --page firewall"),
     ("wf.msc", "breteus-settings --page firewall"), ("netplwiz", "breteus-settings --page users"), ("regedit", "breteus-settings --page advanced"), ("winver", "breteus-settings --page about"),

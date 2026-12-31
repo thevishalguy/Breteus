@@ -39,13 +39,13 @@ The ISO and installed systems use Canonical's signed shim, GRUB and kernel. Driv
 
 ### Apple Silicon
 
-The ISO is for x86-64. Parallels on an M-series Mac only runs arm64 systems, so it cannot start this image. `build-all.sh --arch arm64` stops with an explanation: that image would need Ubuntu's ports archive, no BIOS stage and another browser, since Google publishes no arm64 Linux Chrome in this repository.
+The ISO is for x86-64. Parallels on an M-series Mac only runs arm64 systems, so it cannot start this image. `build-all.sh --arch arm64` stops with an explanation: that image would need Ubuntu's ports archive, no BIOS stage and another source for Chromium.
 
 ## Keys
 
 | Keys | Action |
 |---|---|
-| Super, or Super+Space | Start and search (apps, files, settings, sums; otherwise a web search in Chrome) |
+| Super, or Super+Space | Start and search (apps, files, settings, sums; otherwise a web search in Chromium) |
 | Super+L | Lock |
 | Super+R | Run: an app, folder, command or web address. Windows names such as `cmd`, `control` and `diskmgmt.msc` work too |
 | Super+E / I / Enter | Files / Settings / Terminal |
@@ -80,8 +80,9 @@ Settings > Keyboard & Pointer has a macOS layout that adds Super+Q, W, M, Tab an
 
 ## Included apps
 
-Chrome, VLC Media Player (video), Music Player (Amberol), Photo Viewer (Loupe), Camera (Snapshot), Voice Recorder, Game Bar, VPN, Files, Terminal, Notepad, File Viewer, Calculator, Android, Fonts, Task Manager and Settings. All but Chrome, VLC and Fonts are written in Rust; Android's window is, the container behind it (Waydroid) is not. They open their file types by default; change that in Settings > Apps & Startup.
+Chromium (web browser), VLC Media Player (video), Music Player (Amberol), Photo Viewer (Loupe), Camera (Snapshot), Voice Recorder, Game Bar, VPN, Files, Terminal, Notepad, File Viewer, Calculator, Android, Fonts, Task Manager and Settings. All but Chromium, VLC and Fonts are written in Rust; Android's window is, the container behind it (Waydroid) is not. They open their file types by default; change that in Settings > Apps & Startup.
 
+- **Chromium** is the browser that Google Chrome is made from, in the package of Linux Mint, and gets its security updates automatically. Google does not allow others to pass Chrome on, so it is not in the image. Chromium has no Widevine: Netflix, Spotify and other services with copy protection do not play in it. For those, install Chrome from [google.com/chrome](https://www.google.com/chrome/) (the 64-bit `.deb`).
 - **Voice Recorder** saves WAV files in Music/Recordings.
 - **Camera** asks once for permission. In VirtualBox a camera needs the Extension Pack and Devices > Webcams.
 - **VPN** runs WireGuard connections. It needs a configuration file from a VPN provider, a company or your own server; Breteus does not include a VPN service.
@@ -101,7 +102,7 @@ Start > Calculator, or `calc` in the Run box (Super+R). Alt+1 to 5 changes the m
 | Graph | Up to six functions with their zeros, turning points and intersections, area, slope and a table |
 | Graph Lab | Works like Desmos: any number of lines with curves, equations such as `x^2 + y^2 = 9`, areas such as `y < x`, polar curves, points, curves with t, your own functions and their derivatives, functions in pieces, and sliders that can play |
 
-Drag the plane to move it, scroll to change its size, and point at a curve to read it. Graph Lab keeps its lines for the next time, and saves them as a file or a picture. Desmos itself is not open source and cannot be shipped with Breteus; the button *desmos.com* opens the original in Chrome. Not in Graph Lab: data tables, regression, 3D, and accounts.
+Drag the plane to move it, scroll to change its size, and point at a curve to read it. Graph Lab keeps its lines for the next time, and saves them as a file or a picture. Desmos itself is not open source and cannot be shipped with Breteus; the button *desmos.com* opens the original in Chromium. Not in Graph Lab: data tables, regression, 3D, and accounts.
 
 ## Game Bar
 
@@ -122,7 +123,7 @@ Double-click an `.exe` or `.msi` file. Breteus shows its name, version and maker
 - **Which programs:** 32-bit and 64-bit ones, installers, .NET Framework programs (Wine Mono is included) and those that show web pages. Installed programs appear in Start with their icon. For a program without an installer, tick *Add it to the Start menu*.
 - **Command-line programs** open in Terminal. There you can also start one by its name: `./program.exe`.
 - **Uninstall** them in Settings > Apps & Startup, like any other app.
-- **What does not work:** the Windows version of Google Chrome (use the one that is here), Windows drivers, programs that need one (many anti-cheat and copy-protection systems), programs for ARM processors, and some large ones such as current Adobe and Microsoft Office versions. DOS programs need DOSBox: `sudo apt install dosbox`.
+- **What does not work:** the Windows version of Google Chrome (use Chromium), Windows drivers, programs that need one (many anti-cheat and copy-protection systems), programs for ARM processors, and some large ones such as current Adobe and Microsoft Office versions. DOS programs need DOSBox: `sudo apt install dosbox`.
 - **Safety:** a Windows program can read and change your files, as on Windows. Viruses for Windows may do harm here too.
 - **Memory:** Wine takes none until you start a program.
 
@@ -194,7 +195,7 @@ What you type is white, output is green, and errors are red. "Errors" means the 
 
 ## Install software
 
-Click a finished download in Chrome, or double-click it in Files:
+Click a finished download in Chromium, or double-click it in Files:
 
 | File | What happens |
 |---|---|
@@ -211,7 +212,7 @@ Other ways:
 
 - `apt install …`, with every Ubuntu component enabled. snapd is blocked.
 - Flatpak with Flathub registered: `flatpak install flathub org.gimp.GIMP`
-- Chrome's **Install page as app**. Installed web apps appear in Start.
+- Chromium's **Install page as app**. Installed web apps appear in Start.
 - `breteus-gaming-setup` adds 32-bit libraries, Steam, Lutris and MangoHud (about 2 GB, installed systems only). Steam then downloads itself on its first start; for several minutes it shows no window.
 - `breteus-parallels-setup` installs Parallels Tools from the CD that Parallels attaches.
 
@@ -245,10 +246,10 @@ sudo build/check.sh test          # unit tests; "lint" runs clippy
 - **VirtualBox driver.** Linux 7.0's `vboxguest` calls the hypervisor 1,000 times a second instead of once in two seconds. Breteus ships the same driver with that line fixed, and builds it again when the kernel is updated inside VirtualBox. Secure Boot refuses it, as it is unsigned; the original is used then.
 - **The mouse pointer** goes to the graphics card, also in virtual machines. Drawing it into the picture redrew the screen twice per movement.
 - **CD drives** are asked every 30 seconds instead of every 2 whether the disc changed, in virtual machines only. The live system never asks its own disc.
-- **Without a graphics card** animations are off and Chrome leaves its 3D drivers unloaded.
-- **In the live session** Chrome does not download its on-device models (43 MB, into memory, after every start). One of them helps to spot phishing pages; the Safe Browsing lists still work. Installed systems keep Chrome's normal behaviour.
-- **Below 4 GB** Chrome starts with Memory Saver on (Settings > Performance in Chrome) and uses fewer processes. **At 3 GB or less** Breteus apps draw without a graphics driver of their own. The installer's swap file helps on machines with little memory.
-- **After login** the files that Chrome and the apps start with are read into unused memory.
+- **Without a graphics card** animations are off and Chromium leaves its 3D drivers unloaded.
+- **In the live session** Chromium does not download its on-device models (43 MB, into memory, after every start). One of them helps to spot phishing pages; the Safe Browsing lists still work. Installed systems keep Chromium's normal behaviour.
+- **Below 4 GB** Chromium starts with Memory Saver on (Settings > Performance in Chromium) and uses fewer processes. **At 3 GB or less** Breteus apps draw without a graphics driver of their own. The installer's swap file helps on machines with little memory.
+- **After login** the files that Chromium and the apps start with are read into unused memory.
 - Updates and other maintenance run only when nothing else needs the processor. If memory runs out, a browser tab is ended instead of the desktop freezing.
 
 ## Design decisions
@@ -263,9 +264,9 @@ sudo build/check.sh test          # unit tests; "lint" runs clippy
 - The installer uses a whole disk, without dual boot or encryption.
 - No tray for third-party status icons (StatusNotifier).
 - VirtualBox shared clipboard and automatic screen resizing are not available; choose the resolution in Settings > Displays.
-- After you change your password, the keyring (saved Chrome and app passwords) keeps the old one.
+- After you change your password, the keyring (saved Chromium and app passwords) keeps the old one.
 - A new keyboard layout applies fully after the next login.
 - App permissions can be changed for Flatpaks. `.deb` packages and AppImages run with your account's access. Some Electron AppImages refuse to start because Ubuntu restricts their sandbox.
 - In QEMU, waking from sleep needs a guest without the virtual USB 3 controller and with `-device VGA`: the first hangs while waking, the second (virtio) stays dark.
-- The live system loads its AppArmor profiles for a few seconds after the login screen appears. Chrome and Flatpaks start only after that.
-- In virtual machines Chrome has no WebGL, so 3D pages such as Google Earth do not work there.
+- The live system loads its AppArmor profiles for a few seconds after the login screen appears. Chromium and Flatpaks start only after that.
+- In virtual machines Chromium has no WebGL, so 3D pages such as Google Earth do not work there.

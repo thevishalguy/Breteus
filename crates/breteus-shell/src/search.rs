@@ -95,7 +95,7 @@ mod tests {
     #[test]
     fn ranking() {
         assert!(score("term", "Terminal").unwrap() > score("term", "Long Terminal").unwrap());
-        assert!(score("gc", "Google Chrome").is_some());
+        assert!(score("gb", "Game Bar").is_some());
         assert!(score("xyz", "Terminal").is_none());
         assert!(score("é", "Café").is_some());
     }

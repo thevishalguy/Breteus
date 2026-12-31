@@ -72,11 +72,11 @@ For UEFI add `-drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_
 - [ ] Black screen, then the Breteus splash; no scrolling text (auto)
 - [ ] Choose a password, reach the desktop (auto)
 - [ ] Super opens Start; typing finds apps, files and settings; `12*7` gives 84
-- [ ] Terminal, Settings, Task Manager, Notepad, Files, Voice Recorder, VPN, Camera and Chrome open (auto)
+- [ ] Terminal, Settings, Task Manager, Notepad, Files, Voice Recorder, VPN, Camera and Chromium open (auto)
 - [ ] Super+G opens the Game Bar; Super+Alt+R records with sound, Super+Alt+Print takes a screenshot (auto)
 - [ ] Super+R, Super+D, Super+X, Super+1 to 9, Super+Shift+S (Super+R auto)
 - [ ] Drag an app within Home, from Start to Home and to the taskbar; drag files between folders and drives
-- [ ] A page loads in Chrome and plays sound
+- [ ] A page loads in Chromium and plays sound
 - [ ] Wallpaper and accent colour change at once (auto)
 - [ ] Super+L locks; a wrong password is refused (auto)
 - [ ] Sleep and wake ends at the lock screen (in QEMU use `-device VGA` and no `qemu-xhci`; see the README)
@@ -101,7 +101,7 @@ For UEFI add `-drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_
 - [ ] Settings > Date, Time & Location: set the clock by hand, back to automatic, choose a country
 - [ ] Task Manager > Performance > Last 30 minutes has a history (auto)
 - [ ] Terminal: typed text is white, `ls` output green, `ls /nope` red (auto)
-- [ ] Click a finished `.deb`, `.zip` and `.exe` download in Chrome: installs, unpacks, explains
+- [ ] Click a finished `.deb`, `.zip` and `.exe` download in Chromium: installs, unpacks, explains
 - [ ] A video, a song and a photo open in VLC, Music Player and Photo Viewer (auto, without sound)
 - [ ] Right-click an app: pin it to Home, the taskbar and Start, then remove it again
 - [ ] Install to disk; the disk starts on BIOS and UEFI (auto)

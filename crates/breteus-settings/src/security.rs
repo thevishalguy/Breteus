@@ -107,7 +107,7 @@ pub fn permissions() -> gtk::Widget {
         if list.first_child().is_none() { list.append(&label("No Flatpak apps are installed", &["muted"])); }
     }));
     vbox!(8; heading("Sandboxed apps"), wrapped("Changes apply the next time the app starts.", &["body-sm", "muted"]), list,
-        heading("Other apps"), wrapped("Apps from .deb packages and AppImages, including Google Chrome, run with your account's access. Chrome asks per website; manage that in Chrome under Privacy and security.", &["body-sm", "muted"])).upcast()
+        heading("Other apps"), wrapped("Apps from .deb packages and AppImages, including Chromium, run with your account's access. Chromium asks per website; manage that in Chromium under Privacy and security.", &["body-sm", "muted"])).upcast()
 }
 
 // ---- Users ----

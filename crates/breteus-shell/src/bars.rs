@@ -201,7 +201,7 @@ impl Screen {
         let mut groups: Vec<(String, Option<gio::AppInfo>, Vec<Window>)> = c.taskbar.pinned.iter().filter_map(|id| Some((id.clone(), Some(find(id)?.clone()), Vec::new()))).collect();
         for w in windows.iter() {
             let app = app_for(&w.app_id, &apps);
-            // Some dialogs, such as Chrome's first-run ones, carry no app id.
+            // Some dialogs, such as Chromium's first-run ones, carry no app id.
             let id = app.as_ref().and_then(|a| a.id()).map_or_else(|| if w.app_id.is_empty() { w.title.clone() } else { w.app_id.clone() }, |i| i.to_string());
             match groups.iter_mut().find(|g| g.0 == id) { Some(g) => g.2.push(w.clone()), None => groups.push((id, app, vec![w.clone()])) }
         }

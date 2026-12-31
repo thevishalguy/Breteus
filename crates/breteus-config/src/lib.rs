@@ -126,7 +126,7 @@ impl Default for Appearance {
     }
 }
 fn ids(names: &[&str]) -> Vec<String> { names.iter().map(|n| format!("{n}.desktop")).collect() }
-const CORE: [&str; 6] = ["org.breteus.Files", "google-chrome", "org.breteus.Terminal", "org.breteus.Notepad", "org.breteus.TaskManager", "org.breteus.Settings"];
+const CORE: [&str; 6] = ["org.breteus.Files", "chromium-browser", "org.breteus.Terminal", "org.breteus.Notepad", "org.breteus.TaskManager", "org.breteus.Settings"];
 impl Default for Taskbar {
     fn default() -> Self { Self { position: Position::Bottom, autohide: false, opacity: 1.0, pinned: ids(&CORE) } }
 }
@@ -134,7 +134,7 @@ impl Default for Start {
     fn default() -> Self { Self { pinned: ids(&CORE) } }
 }
 impl Default for Home {
-    fn default() -> Self { Self { pinned: ids(&["org.breteus.Files", "google-chrome", "vlc"]) } }
+    fn default() -> Self { Self { pinned: ids(&["org.breteus.Files", "chromium-browser", "vlc"]) } }
 }
 impl Default for Session {
     fn default() -> Self {

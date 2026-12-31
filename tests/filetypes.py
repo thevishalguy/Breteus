@@ -30,7 +30,7 @@ def check(name):
         ok = re.search(r"using (audio|video) decoder module|using demux module \"(smf|rawaud|wav)", out) and "could not identify" not in out
     elif app == "org.gnome.font-viewer": code, out = run("fc-scan", "-f", "%{family}\n", f); ok = code == 0 and out.strip()
     elif app == "org.breteus.Files": code, out = run("bsdtar", "-tf", f); ok = kind == "inode/directory" or name.endswith((".zip", ".7z", ".rar", ".tar", ".gz", ".tgz", ".xz", ".zst", ".bz2")) and code == 0 and "hello.txt" in out
-    elif app == "google-chrome": ok, out = kind in ("text/html", "application/xhtml+xml", "application/pdf", "multipart/related", "application/x-mimearchive"), kind
+    elif app == "chromium-browser": ok, out = kind in ("text/html", "application/xhtml+xml", "application/pdf", "multipart/related", "application/x-mimearchive"), kind
     elif app == "org.breteus.Android": code, out = run("breteus-viewer", "--text", f); ok = "Package: " in out and "Runs on: " in out
     # It hands everything that cannot be installed or run to the viewer.
     elif app == "org.breteus.PackageInstaller": code, out = run("breteus-viewer", "--text", f); ok = code == 0 and (re.search(MARKS, out) or name == "sample.flatpak")  # a real bundle needs a runtime to be made

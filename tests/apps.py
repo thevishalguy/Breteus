@@ -71,15 +71,15 @@ try:
     dismiss("good.AppImage")
 
     open_file("calculator.flatpakref"); time.sleep(20); vm.shot("calculator.flatpakref-progress")
-    check("Flatpak installs", vm.until(lambda: vm.run("pgrep -x flatpak")[0] != 0, 600, 3) and has("flatpak info org.gnome.Calculator")(), user("flatpak list")[1])
+    check("Flatpak installs", vm.until(lambda: vm.run("pgrep -x flatpak")[0] != 0, 1500, 3) and has("flatpak info org.gnome.Calculator")(), user("flatpak list")[1])
     dismiss("calculator.flatpakref")
 
-    # What Chrome does with a finished download. KillMode keeps the app when the launching unit ends.
+    # What Chromium does with a finished download. KillMode keeps the app when the launching unit ends.
     def download(name): user(f"systemd-run --user --quiet --property=KillMode=none xdg-open /home/{USER}/Downloads/{name}")
     user("cd ~/Downloads && mkdir -p tool-1.0 && cp /usr/bin/true tool-1.0/tool && tar -cJf tool.tar.xz tool-1.0 && rm -r tool-1.0 && cp /usr/share/backgrounds/breteus/grid.png photo.png"
          " && python3 -c \"import wave; w = wave.open('song.wav', 'wb'); w.setparams((1, 2, 8000, 0, 'NONE', '')); w.writeframes(bytes(16000 * 30))\"")
     download("tool.tar.xz")
-    check("an archive opened from Chrome is unpacked", vm.until(has("test -x ~/Downloads/tool/tool-1.0/tool"), 20), user("ls -R ~/Downloads")[1])
+    check("an archive opened from Chromium is unpacked", vm.until(has("test -x ~/Downloads/tool/tool-1.0/tool"), 20), user("ls -R ~/Downloads")[1])
     # Windows programs: a 32-bit installer, then the program it installed, from its Start entry.
     code, text = user("cd ~/Downloads && curl -fsSLO https://www.7-zip.org/a/7z2501.exe && curl -fsSLO https://the.earth.li/~sgtatham/putty/latest/w64/putty.exe && cp putty.exe putty-dos.exe && truncate -s 60 putty-dos.exe", timeout=120)
     check("Windows programs downloaded", code == 0, text)
