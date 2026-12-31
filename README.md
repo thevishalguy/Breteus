@@ -2,6 +2,8 @@
 
 A custom based OS built by me. It took more than 3 months for building
 
+**[Download the Breteus ISO](https://github.com/thevishalguy/Breteus/releases/latest/download/breteus-amd64.iso)** (1.83 GB) · [Release notes and checksum](https://github.com/thevishalguy/Breteus/releases/latest)
+
 A desktop operating system on Ubuntu 26.04 LTS (amd64). The shell, login screen, lock screen, settings, terminal, file manager, notepad, task manager, installer and system dialogs are Rust programs in `crates/`. The result is one ISO that starts on BIOS and UEFI computers, in virtual machines and from USB sticks.
 
 What was measured and tested is in [dist/BUILD_REPORT.md](dist/BUILD_REPORT.md). Per-hypervisor settings and a manual test list are in [tests/vm-checklist.md](tests/vm-checklist.md).
