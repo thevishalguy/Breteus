@@ -51,6 +51,7 @@ By hand in QEMU, on this exact file:
 - A downloaded `.deb` clicked in Chromium opens the Breteus installer
 - A web page installed as an app appears in Start and opens in its own window with its icon
 - The sandbox is on. Google's test page for harmful sites is blocked, but only once the lists have arrived, a few minutes after the very first start
+- Google Chrome from Google's own `.deb`, on an installed system: installs through the Breteus installer and starts up to its terms
 - The automatic updates accept Linux Mint's archive for Chromium. No update was waiting, so none was installed
 
 Found on the way and fixed: the list of packages lacked two that the build folder still had from earlier work, so a build from a fresh copy of the source failed.
